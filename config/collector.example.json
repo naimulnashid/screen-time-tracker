@@ -55,7 +55,10 @@
     "  inbox  null (off), or { \"url\": <the inbox function's https address,",
     "         ending /inbox/screen-time>, \"keyPath\": <this laptop's private key,",
     "         which the phones encrypt to> }. Keep the key off the system drive",
-    "         and out of the repo. See scripts/inbox.ts."
+    "         and out of the repo. See scripts/inbox.ts.",
+    "  inboxDrain  false keeps the inbox for setting phones up but never empties",
+    "         it here, for when another program on this machine does. Only one",
+    "         drain may run against an inbox."
   ],
 
   "deviceLabel": "My Laptop",

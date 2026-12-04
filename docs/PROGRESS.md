@@ -1110,3 +1110,16 @@ PR for Next 16.4.0 is left open as a separate decision.
       closed it; scrolls inside the menu are now ignored.
 - [x] Checked on a scratch demo at 127.0.0.1:7850: list scrolled with the
       menu open, an app picked, both themes, no console errors.
+
+### 2026-12-04 - the phones also show in Screen Time Native
+
+- [x] Screen Time Native 0.4.0 shows the phones and empties the cloud inbox
+      itself. Its import copied this dashboard's phone history once; every
+      phone's app and screen-on total matched, and its figures matched this
+      dashboard's own queries for all three phones.
+- [x] `inboxDrain: false` in this machine's `collector.json`: the inbox stays
+      for setting phones up, but this dashboard no longer empties it.
+      `config.inboxDrain` is new and defaults to draining, so other installs
+      are unchanged.
+- [ ] Both Redmis still post straight to this dashboard over the LAN; they
+      need "Set up cloud inbox" once before this dashboard can be retired.

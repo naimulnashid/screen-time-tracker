@@ -8,6 +8,11 @@ each change -- what was measured, and what it overturned -- is in
 
 ## [Unreleased]
 
+### Added
+- **`inboxDrain` in `collector.json`**: `false` keeps the cloud inbox for
+  setting phones up but never empties it, for a machine where another program
+  does (only one drain may run against an inbox). Absent, it drains as before.
+
 ### Changed
 - **Dependencies bumped**: Next 16.4.6, React and React DOM 19.3.1, Recharts
   3.11.3, Geist 1.9.2 and type updates (Dependabot #16, #17).

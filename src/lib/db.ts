@@ -60,6 +60,14 @@ export interface CollectorConfig {
    */
   inbox?: { url: string; keyPath: string } | null;
 
+  /**
+   * false: keep the inbox for phone setup (the key is still served to a
+   * phone over the LAN) but never empty it here, because another program
+   * on this machine does. Only one drain may run against an inbox: whichever
+   * acknowledges an envelope first takes it. Absent means true.
+   */
+  inboxDrain?: boolean;
+
   backupEnabled: boolean;
 }
 

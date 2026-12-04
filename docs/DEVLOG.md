@@ -7,6 +7,15 @@ doc privately.
 
 ## After 1.0.0
 
+### Another program can own the inbox drain (2026-12-04)
+
+`inboxDrain: false` in `collector.json` keeps the cloud inbox configured, so
+a phone can still fetch the inbox address and key from this dashboard when it
+is set up, but `drainInbox()` returns before touching it. It exists for a
+machine where another program empties the same inbox: whichever drain
+acknowledges an envelope first takes it, and the other never sees it, so two
+drains would split one phone's uploads between two databases.
+
 ### The Merge into list follows the theme (2026-11-04)
 
 The merge target was a native `<select>`, and Chromium draws a select's open

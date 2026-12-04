@@ -283,6 +283,9 @@ export function describeDrain(r: DrainOutcome | null): string | null {
 export async function drainInbox(opts: DrainOptions = {}): Promise<DrainOutcome | null> {
   const cfg = inboxConfig();
   if (!cfg) return null;
+  // Another program empties this inbox (config's inboxDrain): two drains
+  // would race for each envelope, and the loser never sees it.
+  if (loadConfig().inboxDrain === false) return null;
   const log = opts.log ?? (() => {});
 
   const ingestToken = secret('ANDROID_INGEST_TOKEN');
