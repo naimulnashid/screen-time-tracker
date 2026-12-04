@@ -14,6 +14,9 @@ each change -- what was measured, and what it overturned -- is in
 - **Project site on Astro 7.4.7** (was 7.3.8), which closes two Astro
   security alerts. Neither applied to this static site; the built page is
   byte-identical.
+- **Project site on Astro 7.4.13 and sharp 0.35.6** (Dependabot #18). The
+  built page is unchanged apart from one constant the minifier now writes in
+  hex.
 - **"Where the time went" is a donut**: active, locked, unattributed and
   asleep as a ring with active time in its centre, beside a legend with each
   one's time, share and meaning. It was one 12px bar. The project site draws
