@@ -11,6 +11,9 @@ each change -- what was measured, and what it overturned -- is in
 ### Changed
 - **Dependencies bumped**: Next 16.4.6, React and React DOM 19.3.1, Recharts
   3.11.3, Geist 1.9.2 and type updates (Dependabot #16, #17).
+- **Project site on Astro 7.4.7** (was 7.3.8), which closes two Astro
+  security alerts. Neither applied to this static site; the built page is
+  byte-identical.
 - **"Where the time went" is a donut**: active, locked, unattributed and
   asleep as a ring with active time in its centre, beside a legend with each
   one's time, share and meaning. It was one 12px bar. The project site draws
