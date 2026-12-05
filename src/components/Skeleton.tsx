@@ -435,3 +435,24 @@ export function SkDataTable({ head, rows, cells, icon = false, className = 'app-
     </div>
   );
 }
+
+/**
+ * "By day of week" beside "By month" (components/RhythmCards.tsx), at the
+ * charts' own height. `sub` is the page's measure, as the cards say it.
+ */
+export function SkRhythmCards({ sub }: { sub: string }) {
+  return (
+    <div className="grid grid--2">
+      <SkCard title="By day of week" sub={`${sub}.`} aside={<SkRangeMenu />}>
+        <SkPlot height={240} />
+      </SkCard>
+      <SkCard
+        title="By month"
+        sub="Average per day, last 12 months."
+        aside={<SkCallout label="Busiest month" detail="November" value="8h 16m" />}
+      >
+        <SkPlot height={240} />
+      </SkCard>
+    </div>
+  );
+}

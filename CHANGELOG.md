@@ -9,6 +9,14 @@ each change -- what was measured, and what it overturned -- is in
 ## [Unreleased]
 
 ### Added
+- **By day of week and By month**, side by side after the heat map on every
+  overview and after the daily charts on every app page: the average day for
+  each day of the week (with its own 7d / 30d / 90d / All menu) and for each of
+  the last twelve months. Averages over recorded days, never totals, so a
+  range with five Mondays and four Sundays, or a month still in progress, is
+  compared fairly; days nothing was recorded are left out, and on an app page
+  a recorded day the app was not used counts as zero. Hover a column for its
+  total and how many days it rests on.
 - **`inboxDrain` in `collector.json`**: `false` keeps the cloud inbox for
   setting phones up but never empties it, for a machine where another program
   does (only one drain may run against an inbox). Absent, it drains as before.

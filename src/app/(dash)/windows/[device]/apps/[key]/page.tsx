@@ -4,8 +4,11 @@ import { Card, CardTitle } from '@/components/Card';
 import { HourlyChart, HourlyOpensChart } from '@/components/Charts';
 import { AppDailyCards } from '@/components/RangedCharts';
 import {
-  getAppDetail, earnsDetailPage, windowsLogoScope, getWindowsColourOverrides,
+  getAppDetail, earnsDetailPage, windowsLogoScope, getWindowsColourOverrides, getDaily,
 } from '@/lib/queries';
+import { RhythmCards } from '@/components/RhythmCards';
+import { rhythmPoints } from '@/lib/rhythm';
+import { fillDays } from '@/lib/trend';
 import { AppIcon } from '@/components/AppIcon';
 import { Callout } from '@/components/Callout';
 import { peakOf } from '@/lib/stack';
@@ -152,6 +155,15 @@ export default async function AppDetailPage({
         starts={rangeStarts(detail.latestDate)}
         name={detail.name}
         delay={240}
+      />
+
+      {/* The overview's pair, for this app: zero on a recorded day it did not
+          run, so the averages compare days rather than only its own days. */}
+      <RhythmCards
+        points={rhythmPoints(fillDays(getDaily(ALL_HISTORY).map((d) => ({ date: d.date, ms: d.active }))), detail.daily.map((d) => ({ date: d.date, ms: d.active })))}
+        starts={rangeStarts(detail.latestDate)}
+        sub={`Average time in ${detail.name} per day`}
+        delay={330}
       />
 
       <Card delay={360}>

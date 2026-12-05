@@ -1,5 +1,6 @@
 import {
   SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkRangeMenu, SkPlot, SkDataTable, SkMask,
+  SkRhythmCards,
 } from '@/components/Skeleton';
 
 /**
@@ -23,6 +24,7 @@ export default function Loading() {
       <SkCard title="Opens per day" sub="How many times Code Editor was opened each day. Most Sep 16, 11 opens." aside={<SkRangeMenu />}>
         <SkPlot height={260} />
       </SkCard>
+      <SkRhythmCards sub="Average time in Code Editor per day" />
       <SkCard title="Shape of the day" sub="When this app is usually open." aside={<SkCallout label="Busiest hour" detail="2 PM" value="9h 12m" />}>
         <SkPlot height={240} />
       </SkCard>

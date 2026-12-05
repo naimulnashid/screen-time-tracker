@@ -3,6 +3,8 @@ import { Card, CardTitle } from '@/components/Card';
 import { CountUp } from '@/components/CountUp';
 import { TrendChart, HourlyChart } from '@/components/Charts';
 import { RangedStackCard } from '@/components/RangedCharts';
+import { RhythmCards } from '@/components/RhythmCards';
+import { rhythmPoints } from '@/lib/rhythm';
 import { Callout } from '@/components/Callout';
 import { ActivityHeatmap } from '@/components/ActivityHeatmap';
 import { KindBar } from '@/components/KindBar';
@@ -15,7 +17,7 @@ import {
 } from '@/lib/queries';
 import { peakOf } from '@/lib/stack';
 import { rangedStacks } from '@/lib/ranged-stack';
-import { ALL_HISTORY } from '@/lib/scope';
+import { ALL_HISTORY, rangeStarts } from '@/lib/scope';
 import { fillDays, heaviestDay, spikeThreshold } from '@/lib/trend';
 import {
   splitDuration, formatDuration, formatDayLong, formatDayShort, formatPercent,
@@ -213,6 +215,15 @@ export default async function OverviewPage({
           expandHref={`/windows/${slug}/activity`}
         />
       </Card>
+
+      {/* Which days of the week and which months carry the time. Shape of the
+          day, further down, already answers which hours. */}
+      <RhythmCards
+        points={rhythmPoints(trend)}
+        starts={rangeStarts(data.latestDate)}
+        sub="Average active time per day"
+        delay={270}
+      />
 
       {/* The By App rankings, day by day: which apps made each day's total,
           and which ones were reached for. Every band together IS the active

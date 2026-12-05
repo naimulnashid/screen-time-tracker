@@ -4,6 +4,8 @@ import { Card, CardTitle } from '@/components/Card';
 import { CountUp } from '@/components/CountUp';
 import { TrendChart, HourlyChart } from '@/components/Charts';
 import { RangedStackCard } from '@/components/RangedCharts';
+import { RhythmCards } from '@/components/RhythmCards';
+import { rhythmPoints } from '@/lib/rhythm';
 import { Callout } from '@/components/Callout';
 import { ActivityHeatmap } from '@/components/ActivityHeatmap';
 import {
@@ -15,7 +17,7 @@ import { peakOf } from '@/lib/stack';
 import { rangedStacks } from '@/lib/ranged-stack';
 import { isHomeSurface } from '@/lib/home-surface';
 import { collectedAgo } from '@/lib/queries';
-import { ALL_HISTORY } from '@/lib/scope';
+import { ALL_HISTORY, rangeStarts } from '@/lib/scope';
 import { fillDays, heaviestDay, spikeThreshold } from '@/lib/trend';
 import {
   splitDuration, formatDuration, formatDayLong, formatDayShort, formatPercent,
@@ -267,6 +269,15 @@ export default async function AndroidOverviewPage({
           expandHref={`/android/${slug}/activity`}
         />
       </Card>
+
+      {/* Which days of the week and which months carry the time. Shape of the
+          day, further down, already answers which hours. */}
+      <RhythmCards
+        points={rhythmPoints(trend)}
+        starts={rangeStarts(data.latestDate)}
+        sub={screen ? 'Average screen-on time per day' : 'Average time in apps per day'}
+        delay={450}
+      />
 
       <RangedStackCard
         ranges={timeRanges}

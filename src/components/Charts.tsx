@@ -819,3 +819,102 @@ export function StackedDailyChart({
     </>
   );
 }
+
+/* ------------------------------------------------------- weekday and month */
+
+/** One column of an average chart: what Onyx's weekdayAverages() and monthAverages() return, flattened. */
+export interface AverageColumnDatum {
+  label: string;
+  title: string;
+  average: number | null;
+  total: number;
+  /** "From 9 Mondays", "From 30 days". */
+  from: string;
+}
+
+/**
+ * "By day of week" and "By month": columns of an AVERAGE day, drawn like
+ * `HourlyBars` so they sit beside it unnoticed -- same height, axis, cursor
+ * and peak shade. The figures are Onyx's (`lib/onyx/chartRules.ts`, copied,
+ * never edited); only the look is this dashboard's, until it moves onto Onyx.
+ *
+ * The tooltip gives the average, the total and how many days it rests on, so
+ * a column built on two days is not mistaken for one built on twenty.
+ * Bars are capped at 56px: seven bars across a wide card read as blocks.
+ * `thin` lets the axis drop month labels that would touch, keeping the last;
+ * weekdays show every one.
+ */
+function AverageBars({
+  columns, what, thin = false,
+}: {
+  columns: AverageColumnDatum[];
+  what: string;
+  thin?: boolean;
+}) {
+  const data = columns.map((c) => ({ ...c, plot: c.average ?? 0 }));
+  const peak = data.reduce((m, d) => Math.max(m, d.plot), 0);
+  const axis = TIME.axis(peak);
+  const best = data.find((d) => d.plot === peak && peak > 0);
+  const summary = best
+    ? `${what}: highest ${best.title}, ${TIME.value(best.plot)} a day on average.`
+    : `${what}: nothing recorded.`;
+  return (
+    <>
+      <p className="sr-only">{summary}</p>
+      <ResponsiveContainer width="100%" height={240}>
+        <BarChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: -12 }}>
+          <CartesianGrid stroke={GRID} vertical={false} />
+          <XAxis
+            dataKey="label"
+            stroke={AXIS}
+            tick={{ fontSize: 11 }}
+            tickLine={false}
+            axisLine={{ stroke: GRID }}
+            interval={thin ? 'preserveEnd' : 0}
+            minTickGap={thin ? 10 : 5}
+          />
+          <YAxis
+            domain={axis.domain}
+            ticks={axis.ticks}
+            tickFormatter={TIME.tick}
+            stroke={AXIS}
+            tick={{ fontSize: 11 }}
+            tickLine={false}
+            axisLine={false}
+            width={44}
+          />
+          <Tooltip
+            cursor={{ fill: 'var(--accent-dim)' }}
+            content={({ active, payload }) => {
+              const d = payload?.[0]?.payload as AverageColumnDatum | undefined;
+              return active && d && d.average !== null ? (
+                <TooltipBox
+                  label={d.title}
+                  value={TIME.value(d.average)}
+                  tag="average"
+                  rows={[{ k: 'Total', v: TIME.value(d.total) }]}
+                  sub={d.from}
+                />
+              ) : null;
+            }}
+          />
+          <Bar dataKey="plot" radius={[3, 3, 0, 0]} maxBarSize={56}>
+            {data.map((d, i) => (
+              <Cell key={i} fill={d.plot === peak && peak > 0 ? 'var(--accent-bright)' : 'var(--accent)'} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </>
+  );
+}
+
+/** The average day for each day of the week, Saturday first. */
+export function WeekdayChart({ columns }: { columns: AverageColumnDatum[] }) {
+  return <AverageBars columns={columns} what="Average time by day of week" />;
+}
+
+/** The average day of each of the last twelve months. */
+export function MonthChart({ columns }: { columns: AverageColumnDatum[] }) {
+  return <AverageBars columns={columns} what="Average time by month" thin />;
+}

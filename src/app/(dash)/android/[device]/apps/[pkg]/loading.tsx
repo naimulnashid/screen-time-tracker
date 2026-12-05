@@ -1,4 +1,4 @@
-import { SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkRangeMenu, SkPlot } from '@/components/Skeleton';
+import { SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkRangeMenu, SkPlot, SkRhythmCards } from '@/components/Skeleton';
 
 /**
  * Phone app detail skeleton: the page's own markup (components/Skeleton.tsx).
@@ -21,6 +21,7 @@ export default function Loading() {
       <SkCard title="Opens per day" sub="How many times Video was opened each day. Most Sep 20, 14 opens." aside={<SkRangeMenu />}>
         <SkPlot height={260} />
       </SkCard>
+      <SkRhythmCards sub="Average time in Video per day" />
       <SkCard title="Shape of the day" sub="When this app is usually open." aside={<SkCallout label="Busiest hour" detail="10 PM" value="7h 31m" />}>
         <SkPlot height={240} />
       </SkCard>

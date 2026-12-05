@@ -4,7 +4,7 @@ import { Card, CardTitle } from '@/components/Card';
 import { HourlyChart, HourlyOpensChart } from '@/components/Charts';
 import { AppDailyCards } from '@/components/RangedCharts';
 import {
-  getAndroidDeviceBySlug, getAndroidAppDetail,
+  getAndroidDeviceBySlug, getAndroidAppDetail, getAndroidDaily,
   androidEarnsDetailPage, getAndroidColourOverrides,
 } from '@/lib/android-queries';
 import { AppIcon } from '@/components/AppIcon';
@@ -17,6 +17,9 @@ import { BackKey } from '@/components/BackKey';
 import { brandColour } from '@/lib/app-colour';
 import { ACCENTS } from '@/lib/accent';
 import { ALL_HISTORY, rangeStarts } from '@/lib/scope';
+import { RhythmCards } from '@/components/RhythmCards';
+import { rhythmPoints } from '@/lib/rhythm';
+import { fillDays } from '@/lib/trend';
 import { decodeSegment } from '@/lib/slug';
 import {
   formatDuration, formatPercent, formatHourOfDay, formatOpens,
@@ -148,6 +151,18 @@ export default async function AndroidAppDetailPage({
         starts={rangeStarts(detail.latestDate)}
         name={detail.label}
         delay={240}
+      />
+
+      {/* The overview's pair, for this app: zero on a recorded day it did not
+          run, so the averages compare days rather than only its own days. */}
+      <RhythmCards
+        points={rhythmPoints(
+          fillDays(getAndroidDaily(device.deviceId, ALL_HISTORY).map((d) => ({ date: d.date, ms: d.screenOn }))),
+          detail.daily.map((d) => ({ date: d.date, ms: d.active })),
+        )}
+        starts={rangeStarts(detail.latestDate)}
+        sub={`Average time in ${detail.label} per day`}
+        delay={330}
       />
 
       <Card delay={360}>

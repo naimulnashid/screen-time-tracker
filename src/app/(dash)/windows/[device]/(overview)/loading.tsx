@@ -1,6 +1,6 @@
 import {
   SkPageHead, SkStats, SkStat, SkDuration, SkCard, SkCallout, SkPlot, SkHeatmap,
-  SkStacked, SkKindDonut, SkRangeMenu, STACK_LEGEND,
+  SkStacked, SkKindDonut, SkRangeMenu, SkRhythmCards, STACK_LEGEND,
 } from '@/components/Skeleton';
 import { deviceLabel } from '@/lib/config';
 
@@ -39,6 +39,7 @@ export default function Loading() {
       >
         <SkHeatmap />
       </SkCard>
+      <SkRhythmCards sub="Average active time per day" />
       <SkCard
         title="Top apps by day"
         sub="Active time per day, top 8 apps stacked; everything else grouped as Other. Top app Code Editor, 57h 43m."

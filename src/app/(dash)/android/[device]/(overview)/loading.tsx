@@ -1,5 +1,5 @@
 import {
-  SkPageHead, SkStats, SkStat, SkDuration, SkCard, SkCallout, SkPlot, SkHeatmap,
+  SkPageHead, SkStats, SkStat, SkDuration, SkCard, SkCallout, SkPlot, SkHeatmap, SkRhythmCards,
   SkStacked, SkSplitBar, SkMask, SkRangeMenu, PHONE_STACK_LEGEND,
 } from '@/components/Skeleton';
 import { AttributedNote, HomeOpensNote } from '@/components/Notes';
@@ -44,6 +44,7 @@ export default function Loading() {
       >
         <SkHeatmap />
       </SkCard>
+      <SkRhythmCards sub="Average screen-on time per day" />
       <SkCard
         title="Top apps by day"
         sub="Time in apps per day, top 8 stacked; everything else grouped as Other. Apps never cover all of screen-on time: see the last card. Top app Video, 41h 2m."
