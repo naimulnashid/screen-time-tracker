@@ -15,7 +15,9 @@ each change -- what was measured, and what it overturned -- is in
   the last twelve months. Averages over recorded days, never totals, so a
   range with five Mondays and four Sundays, or a month still in progress, is
   compared fairly; days nothing was recorded are left out, and on an app page
-  a recorded day the app was not used counts as zero. Hover a column for its
+  a recorded day the app was not used counts as zero. One recorded day per
+  weekday is enough to draw it, so the 7-day range compares the last seven
+  days. Hover a column for its
   total and how many days it rests on.
 - **`inboxDrain` in `collector.json`**: `false` keeps the cloud inbox for
   setting phones up but never empties it, for a machine where another program

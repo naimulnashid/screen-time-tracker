@@ -56,7 +56,7 @@ export function RhythmCards({
           />
         ) : (
           <p className="prose-note">
-            Each day of the week needs {WEEKDAY_MIN_DAYS} recorded days to compare; this range
+            Each day of the week needs {WEEKDAY_MIN_DAYS === 1 ? `a recorded day` : `${WEEKDAY_MIN_DAYS} recorded days`} to compare; this range
             has {week.recordedDays} recorded day{week.recordedDays === 1 ? '' : 's'}.
           </p>
         )}
