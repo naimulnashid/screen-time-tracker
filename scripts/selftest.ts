@@ -50,6 +50,7 @@ import { queryString, rangeStarts, ALL_DAYS } from '../src/lib/scope';
 import { isHomeSurface } from '../src/lib/home-surface';
 import { stitchVisits, visitStats, visitCounts, openBuckets, opensByDay } from '../src/lib/visits';
 import { stackByApp, peakOf, OTHER } from '../src/lib/stack';
+import { queryWords, searchText, matchesQuery } from '../src/lib/app-search';
 import { isListed, splitForList, listRule, LIST_MIN_MS, LIST_MIN_OPENS, LIST_MIN_DAYS } from '../src/lib/app-list';
 import { fillDays, heaviestDay, spikeThreshold } from '../src/lib/trend';
 import { headlineSource, unionMs, unionByHour } from '../src/lib/android-source';
@@ -877,6 +878,21 @@ section('by-app list cut-off');
   const quiet = splitForList([{ ms: MIN, opens: 1, days: 1 }, { ms: 2 * MIN, opens: 1, days: 1 }]);
   check('nothing listed shows everything', [quiet.shown.length, quiet.rest.length], [2, 0]);
   check('the rule names its own numbers', listRule().includes(`${LIST_MIN_MS / MIN} min`), true);
+}
+
+/* ------------------------------------------------------------------ */
+section('by-app search');
+
+{
+  const renamed = searchText(['Chat', 'WhatsApp', 'com.whatsapp']);
+  check('the shown name matches', matchesQuery(renamed, queryWords('chat')), true);
+  check('the name before a rename matches', matchesQuery(renamed, queryWords('WHATSAPP')), true);
+  check('the package matches', matchesQuery(renamed, queryWords('com.wh')), true);
+  check('every word must appear, any order', matchesQuery(searchText(['Visual Studio Code']), queryWords('code  visual')), true);
+  check('a missing word fails', matchesQuery(searchText(['Visual Studio Code']), queryWords('visual basic')), false);
+  check('accents are ignored', matchesQuery(searchText(['Café Finder']), queryWords('cafe')), true);
+  check('spaces alone are no query', queryWords('   '), []);
+  check('a missing base name is skipped', searchText(['Edge', undefined, null]), 'edge');
 }
 
 /* ------------------------------------------------------------------ */

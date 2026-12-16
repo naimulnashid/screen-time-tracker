@@ -132,7 +132,8 @@ app accounts for.
   and where the time went (laptop) or how much of screen-on any app accounts
   for (phone).
 - **By App**: the top apps by time and by opens, and every app as a table or a
-  grid of cards. **Hide** an app from the list (every total still counts it),
+  grid of cards, with a search box that finds any app by its name, its name
+  before a rename or its package (`/` or Ctrl+F jumps to it). **Hide** an app from the list (every total still counts it),
   or **merge** one app into another and separate it again.
 - **App detail**: total, opens, typical and longest session, time and opens
   per day under one range menu, its average day by day of week and by month,
@@ -347,7 +348,7 @@ lists the PC and every phone that has reported; each has the same pages.
 | Page | Shows |
 |---|---|
 | **Overview** | Latest day, daily average and all history; the trend; the heat map; the average day by day of week and by month; top and most opened apps by day; the shape of the day; where the time went |
-| **By App** | Top apps by time and by opens, then every app as a table or a grid; click a name, a bar or a card to open the app |
+| **By App** | Top apps by time and by opens, then every app as a table or a grid, with a search; click a name, a bar or a card to open the app |
 | **App detail** | One app's totals, sessions, per-day and per-hour time and opens, its average day by day of week and by month, and what was merged into it |
 | **Activity** | The heat map, expanded to every recorded day (from the Overview's Expand) |
 | **Sync Status** | Whether collection is running, what is stored, and every run |

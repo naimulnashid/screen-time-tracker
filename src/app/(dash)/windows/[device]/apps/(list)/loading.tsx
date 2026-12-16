@@ -1,4 +1,4 @@
-import { SkPageHead, SkCard, SkRanked, SkDataTable, SkViewToggle } from '@/components/Skeleton';
+import { SkPageHead, SkCard, SkRanked, SkDataTable, SkViewToggle, SkAppSearch } from '@/components/Skeleton';
 import { listRule } from '@/lib/app-list';
 
 /**
@@ -29,6 +29,7 @@ export default function Loading() {
           'partition the time rather than overlapping it.'
         }
       >
+        <SkAppSearch />
         <SkDataTable
           icon
           head={['App', 'Time', 'Opens', 'Days']}

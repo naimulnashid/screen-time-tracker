@@ -1111,6 +1111,12 @@ PR for Next 16.4.0 is left open as a separate decision.
 - [x] Checked on a scratch demo at 127.0.0.1:7850: list scrolled with the
       menu open, an app picked, both themes, no console errors.
 
+### 2026-12-16 - search on By App
+
+A search box above By App's list, on the laptop and every phone, searching
+folded and hidden apps too; `/` and Ctrl+F focus it. Checked on the demo in
+both themes and both views. Screen Time Native gets the same in its own repo.
+
 ### 2026-12-04 - the phones also show in Screen Time Native
 
 - [x] Screen Time Native 0.4.0 shows the phones and empties the cloud inbox

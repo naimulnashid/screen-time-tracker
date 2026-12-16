@@ -216,7 +216,8 @@ export default async function AppsPage({
             </thead>
           }
           items={everyApp.map((a, i) => ({
-            key: a.key, hidden: a.hidden, listed: listed(a), row: row(a), card: card(a, i),
+            key: a.key, hidden: a.hidden, listed: listed(a), names: [a.name, a.baseName, a.key],
+            row: row(a), card: card(a, i),
           }))}
           restSummary={rest.length > 0 ? `${rest.length} more, ${formatDuration(restMs)} between them` : ''}
         />

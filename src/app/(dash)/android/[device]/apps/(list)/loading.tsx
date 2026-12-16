@@ -1,4 +1,4 @@
-import { SkPageHead, SkCard, SkRanked, SkDataTable, SkViewToggle, SkMask } from '@/components/Skeleton';
+import { SkPageHead, SkCard, SkRanked, SkDataTable, SkViewToggle, SkAppSearch, SkMask } from '@/components/Skeleton';
 import { HomeRankNote } from '@/components/Notes';
 import { listRule } from '@/lib/app-list';
 
@@ -30,6 +30,7 @@ export default function Loading() {
           'partitions its time exclusively.'
         }
       >
+        <SkAppSearch />
         <SkDataTable
           icon
           head={['App', 'Time', 'Opens', 'Days']}

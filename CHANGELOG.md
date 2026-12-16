@@ -9,6 +9,12 @@ each change -- what was measured, and what it overturned -- is in
 ## [Unreleased]
 
 ### Added
+- **Search on By App.** A box above the app list keeps the apps whose name,
+  name before a rename, or key (a phone app's package) holds every word you
+  type, ignoring case and accents. It looks through every app, the ones
+  folded behind "Show all" and the hidden ones included, which the browser's
+  own find could not reach because they are not on the page. `/` or Ctrl+F
+  jumps to the box (a second Ctrl+F is the browser's find), and Esc clears it.
 - **By day of week and By month**, side by side after the heat map on every
   overview and after the daily charts on every app page: the average day for
   each day of the week (with its own 7d / 30d / 90d / All menu) and for each of

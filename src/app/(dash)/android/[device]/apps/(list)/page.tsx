@@ -228,7 +228,8 @@ export default async function AndroidAppsPage({
             </thead>
           }
           items={everyApp.map((a, i) => ({
-            key: a.packageName, hidden: a.hidden, listed: isListed(a), row: row(a), card: card(a, i),
+            key: a.packageName, hidden: a.hidden, listed: isListed(a), names: [a.label, a.baseLabel, a.packageName],
+            row: row(a), card: card(a, i),
           }))}
           restSummary={rest.length > 0 ? `${rest.length} more, ${formatDuration(restMs)} between them` : ''}
         />

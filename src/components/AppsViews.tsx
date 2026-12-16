@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { formatDuration, formatOpens } from '@/lib/format';
 import { Card, CardTitle } from './Card';
-import { GridIcon, TableIcon } from './Icons';
+import { CloseIcon, GridIcon, SearchIcon, TableIcon } from './Icons';
+import { matchesQuery, queryWords, searchText } from '@/lib/app-search';
 
 export type AppsView = 'table' | 'grid';
 
@@ -97,6 +98,8 @@ export interface AppsItem {
   hidden: boolean;
   /** Clears `isListed()` (lib/app-list.ts); the rest wait behind "Show all". */
   listed: boolean;
+  /** Every name the app answers to in the search: shown, original, key. */
+  names: (string | undefined)[];
   row: ReactNode;
   card: ReactNode;
 }
@@ -124,17 +127,72 @@ export function AppsBrowser({
   const [view, setView] = useAppsView();
   const [all, setAll] = useState(false);
   const [showHidden, setShowHidden] = useState(false);
+  const [query, setQuery] = useState('');
+  const box = useRef<HTMLInputElement>(null);
+  const words = queryWords(query);
+  const searching = words.length > 0;
+  const texts = useMemo(() => items.map((i) => searchText(i.names)), [items]);
   const hiddenCount = items.filter((i) => i.hidden).length;
   const visible = items.filter((i) => showHidden || !i.hidden);
   const folded = visible.filter((i) => !i.listed).length;
-  const shown = all ? visible : visible.filter((i) => i.listed);
+  // A search looks through EVERY app, the folded tail and the hidden ones
+  // included: the folding is there to shorten a list read top to bottom, and
+  // someone typing a name already knows which app they want.
+  const shown = searching
+    ? items.filter((_, n) => matchesQuery(texts[n] ?? '', words))
+    : all ? visible : visible.filter((i) => i.listed);
+
+  // "/" and Ctrl+F go to the box. The folded and hidden apps are not in the
+  // page, so the browser's own find could never reach them; a second Ctrl+F
+  // while the box has focus is left to the browser.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || document.querySelector('dialog[open]')) return;
+      const t = e.target as HTMLElement | null;
+      const typing = !!t?.closest('input, textarea, select, [contenteditable="true"]');
+      const find = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'f';
+      const slash = e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !typing;
+      if (!(slash || (find && t !== box.current))) return;
+      e.preventDefault();
+      box.current?.focus();
+      box.current?.select();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
     <Card delay={120}>
       <CardTitle sub={sub} aside={<ViewToggle view={view} onChange={setView} />}>
         {title}
       </CardTitle>
-      {view === 'table' ? (
+      <div className="app-search">
+        <SearchIcon size={16} />
+        <input
+          ref={box}
+          type="search"
+          className="app-search-input"
+          placeholder="Search apps"
+          aria-label="Search apps"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== 'Escape') return;
+            e.preventDefault();
+            if (query) setQuery(''); else e.currentTarget.blur();
+          }}
+          autoComplete="off"
+          spellCheck={false}
+        />
+        {query && (
+          <button type="button" className="app-search-clear" onClick={() => { setQuery(''); box.current?.focus(); }} aria-label="Clear search" title="Clear search">
+            <CloseIcon size={15} />
+          </button>
+        )}
+      </div>
+      {searching && shown.length === 0 ? (
+        <p className="prose-note app-search-empty">No app matches &ldquo;{query.trim()}&rdquo;</p>
+      ) : view === 'table' ? (
         <div className="table-wrap">
           <table className="app-table">
             {head}
@@ -144,7 +202,7 @@ export function AppsBrowser({
       ) : (
         <div className="app-grid">{shown.map((i) => i.card)}</div>
       )}
-      {(folded > 0 || hiddenCount > 0) && (
+      {!searching && (folded > 0 || hiddenCount > 0) && (
         <div className="table-more">
           {folded > 0 && (
             <button type="button" className="chip" onClick={() => setAll((o) => !o)} aria-expanded={all}>

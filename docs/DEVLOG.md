@@ -7,6 +7,24 @@ doc privately.
 
 ## After 1.0.0
 
+### Search on By App (2026-12-16)
+
+The owner could not find an app on By App: there was no search, and Ctrl+F
+found nothing. The second half had a cause, not just a gap: the apps under
+"Show all" and "Show hidden" are left out of the DOM until shown, so the
+browser's find could never see them, and the apps most worth searching for
+are exactly the small ones folded away.
+
+The search (`AppsBrowser` in `components/AppsViews.tsx`, rule in
+`lib/app-search.ts`, self-tested) matches every word of the query against
+the shown name, the name before a rename and the key, so a renamed app is
+found by its old name and a phone app by its package. While a query is typed
+it searches every app, folded and hidden alike (hidden ones keep their dimmed
+row), and the two chips step aside. `/` and Ctrl+F focus the box; a Ctrl+F
+pressed while the box already has focus is left to the browser, so its find
+is still one keystroke further. Only the list filters; the charts above it
+keep ranking everything. Screen Time Native got the same search the same day.
+
 ### Another program can own the inbox drain (2026-12-04)
 
 `inboxDrain: false` in `collector.json` keeps the cloud inbox configured, so
