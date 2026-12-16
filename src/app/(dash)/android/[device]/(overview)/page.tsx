@@ -270,8 +270,22 @@ export default async function AndroidOverviewPage({
         />
       </Card>
 
+      <Card delay={435}>
+        <CardTitle
+          sub={screen ? 'When the screen is actually on.' : 'When an app is actually in front.'}
+          aside={
+            busiest && (
+              <Callout label="Busiest hour" detail={formatHourOfDay(busiest.hour)} value={formatDuration(busiest.ms)} />
+            )
+          }
+        >
+          Shape of the day
+        </CardTitle>
+        <HourlyChart data={hourly} />
+      </Card>
+
       {/* Which days of the week and which months carry the time. Shape of the
-          day, further down, already answers which hours. */}
+          day, just above, already answers which hours. */}
       <RhythmCards
         points={rhythmPoints(trend)}
         starts={rangeStarts(data.latestDate)}
@@ -303,20 +317,6 @@ export default async function AndroidOverviewPage({
             : undefined
         }
       />
-
-      <Card delay={600}>
-        <CardTitle
-          sub={screen ? 'When the screen is actually on.' : 'When an app is actually in front.'}
-          aside={
-            busiest && (
-              <Callout label="Busiest hour" detail={formatHourOfDay(busiest.hour)} value={formatDuration(busiest.ms)} />
-            )
-          }
-        >
-          Shape of the day
-        </CardTitle>
-        <HourlyChart data={hourly} />
-      </Card>
 
       {/* Last, the laptop's "Where the time went" counterpart: how far the
           per-app figures can be trusted to add up, rather than how the day

@@ -7,6 +7,24 @@ doc privately.
 
 ## After 1.0.0
 
+### Shape of the day moves up; the switch redraws only its chart (2026-12-16)
+
+The owner's order: Shape of the day straight after the Activity heat map on
+the Overviews, and straight after Daily trend on an app's page, so the
+when-in-the-day answer sits beside the other two "when" charts. The owner
+also said flipping Time / Opens felt like the whole page updating. Measured
+here with a MutationObserver and `animationstart` listener on the demo: a
+flip changes nothing outside its own card (no node replaced, no animation
+replayed, no height change, no scroll), so the web switch was already
+chart-only; the report most likely describes Screen Time Native, which is
+being fixed there.
+
+The owner then said Time and Opens looked like two independent buttons. The
+filled active pill was the cause: it reads as a button of its own. Both
+two-way switches (`.view-toggle`, so Table | Grid too) are now one outline
+with a hairline between the options and the active name in
+`--accent-bright`, semibold, with nothing filled.
+
 ### One chart per question on the app page; By App's rankings side by side (2026-12-16)
 
 The owner's call. An app page drew Daily trend and Opens per day as two

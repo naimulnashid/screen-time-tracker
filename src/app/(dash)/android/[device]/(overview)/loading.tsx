@@ -44,6 +44,14 @@ export default function Loading() {
       >
         <SkHeatmap />
       </SkCard>
+
+      <SkCard
+        title="Shape of the day"
+        sub="When the screen is actually on."
+        aside={<SkCallout label="Busiest hour" detail="9 PM" value="15h 9m" />}
+      >
+        <SkPlot height={240} />
+      </SkCard>
       <SkRhythmCards sub="Average screen-on time per day" />
       <SkCard
         title="Top apps by day"
@@ -59,13 +67,6 @@ export default function Loading() {
       >
         <SkStacked items={PHONE_STACK_LEGEND} />
         <SkMask><HomeOpensNote names="Launcher" verb="is" opens="1,108" /></SkMask>
-      </SkCard>
-      <SkCard
-        title="Shape of the day"
-        sub="When the screen is actually on."
-        aside={<SkCallout label="Busiest hour" detail="9 PM" value="15h 9m" />}
-      >
-        <SkPlot height={240} />
       </SkCard>
       <SkCard title="Attributed vs unaccounted" sub="Screen-on time, and how much of it any app accounts for.">
         <SkSplitBar gap="0.4rem 1.6rem" items={['In an app 127h 10m (75%)', 'Unaccounted 42h 25m']} />

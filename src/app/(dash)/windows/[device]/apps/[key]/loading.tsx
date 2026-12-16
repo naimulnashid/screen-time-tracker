@@ -21,10 +21,10 @@ export default function Loading() {
       <SkCard title="Daily trend" sub="Time in Code Editor per day. Heaviest day Sep 24, 5h 30m." aside={<SkMeasureControls><SkRangeMenu /></SkMeasureControls>}>
         <SkPlot height={260} />
       </SkCard>
-      <SkRhythmCards sub="Average time in Code Editor per day" />
       <SkCard title="Shape of the day" sub="When this app is usually open." aside={<SkMeasureControls><SkCallout label="Busiest hour" detail="2 PM" value="9h 12m" /></SkMeasureControls>}>
         <SkPlot height={240} />
       </SkCard>
+      <SkRhythmCards sub="Average time in Code Editor per day" />
       <SkCard title="Merged from" sub="Everything that resolved into this entry, so a merge is never silent.">
         <SkDataTable head={['Recorded identity', 'Time']} rows={1} cells={['C:\\Program Files\\Editor\\editor.exe', '57h 43m']} />
         {/* Most apps resolve from one path, and then the page says so. */}

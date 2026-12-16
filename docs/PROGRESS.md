@@ -1111,6 +1111,11 @@ PR for Next 16.4.0 is left open as a separate decision.
 - [x] Checked on a scratch demo at 127.0.0.1:7850: list scrolled with the
       menu open, an app picked, both themes, no console errors.
 
+### 2026-12-16 - Shape of the day moved up
+
+After the heat map on both Overviews, after Daily trend on app pages, with
+skeletons to match. The web switch measured chart-only.
+
 ### 2026-12-16 - Time / Opens switches, rankings side by side
 
 The app page's opens-per-day and opens-by-hour cards folded into switches on

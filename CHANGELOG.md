@@ -35,6 +35,12 @@ each change -- what was measured, and what it overturned -- is in
   does (only one drain may run against an inbox). Absent, it drains as before.
 
 ### Changed
+- **Two-way switches read as one control**: Time | Opens and Table | Grid sit
+  in one outline with a hairline between the options, and the active one is
+  named in the accent instead of filled.
+- **Shape of the day moved up**: on every Overview it follows the Activity
+  heat map, and on an app's page it follows the Daily trend, both ahead of
+  By day of week and By month.
 - **By App's Top apps and Most opened sit side by side**, above the app list.
 - **Dependencies bumped**: Next 16.4.6, React and React DOM 19.3.1, Recharts
   3.11.3, Geist 1.9.2 and type updates (Dependabot #16, #17).

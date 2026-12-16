@@ -216,8 +216,22 @@ export default async function OverviewPage({
         />
       </Card>
 
+      <Card delay={260}>
+        <CardTitle
+          sub="Active time by hour of day, summed over all history."
+          aside={
+            busiest && (
+              <Callout label="Busiest hour" detail={formatHourOfDay(busiest.hour)} value={formatDuration(busiest.ms)} />
+            )
+          }
+        >
+          Shape of the day
+        </CardTitle>
+        <HourlyChart data={hourly} />
+      </Card>
+
       {/* Which days of the week and which months carry the time. Shape of the
-          day, further down, already answers which hours. */}
+          day, just above, already answers which hours. */}
       <RhythmCards
         points={rhythmPoints(trend)}
         starts={rangeStarts(data.latestDate)}
@@ -243,20 +257,6 @@ export default async function OverviewPage({
         sub="Opens per day, top 8 apps stacked; everything else grouped as Other."
         delay={360}
       />
-
-      <Card delay={420}>
-        <CardTitle
-          sub="Active time by hour of day, summed over all history."
-          aside={
-            busiest && (
-              <Callout label="Busiest hour" detail={formatHourOfDay(busiest.hour)} value={formatDuration(busiest.ms)} />
-            )
-          }
-        >
-          Shape of the day
-        </CardTitle>
-        <HourlyChart data={hourly} />
-      </Card>
 
       {/* Last, because it answers "can these numbers be trusted" rather than
           "how did I spend my time" -- worth a look, not worth the top of the

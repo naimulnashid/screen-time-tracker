@@ -18,10 +18,10 @@ export default function Loading() {
       <SkCard title="Daily trend" sub="Time in Video per day. Heaviest day Sep 12, 3h 4m." aside={<SkMeasureControls><SkRangeMenu /></SkMeasureControls>}>
         <SkPlot height={260} />
       </SkCard>
-      <SkRhythmCards sub="Average time in Video per day" />
       <SkCard title="Shape of the day" sub="When this app is usually open." aside={<SkMeasureControls><SkCallout label="Busiest hour" detail="10 PM" value="7h 31m" /></SkMeasureControls>}>
         <SkPlot height={240} />
       </SkCard>
+      <SkRhythmCards sub="Average time in Video per day" />
     </>
   );
 }

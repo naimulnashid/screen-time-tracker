@@ -34,13 +34,13 @@ how it works, every chart it draws (live, on invented data) and every feature.
 > GitHub theme.
 
 The laptop's Overview: the latest day, the daily average and all history, the
-daily trend, a six-month heat map, the average day by day of week and by month, the top apps and the most opened apps day by
-day with their own range menus, the shape of the day, and where every minute
-went.
+daily trend, a six-month heat map, the shape of the day, the average day by
+day of week and by month, the top apps and the most opened apps day by day
+with their own range menus, and where every minute went.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/tour/laptop-1-overview-light.png">
-  <img src="docs/screenshots/tour/laptop-1-overview.png" alt="The laptop's Overview, top to bottom: latest day, daily average and all-time totals; the daily trend line; the activity heat map; the average day by day of week and by month; top apps by day and most opened by day as stacked charts with a 30d range menu; active time by hour of day; and a bar of active, locked, unattributed and asleep time">
+  <img src="docs/screenshots/tour/laptop-1-overview.png" alt="The laptop's Overview, top to bottom: latest day, daily average and all-time totals; the daily trend line; the activity heat map; active time by hour of day; the average day by day of week and by month; top apps by day and most opened by day as stacked charts with a 30d range menu; and a bar of active, locked, unattributed and asleep time">
 </picture>
 
 <details>
@@ -65,7 +65,7 @@ hour, each switching to opens, and the paths it was resolved from.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/tour/laptop-3-app-detail-light.png">
-  <img src="docs/screenshots/tour/laptop-3-app-detail.png" alt="An app's detail page on the laptop: four stat cards, the daily trend with a Time and Opens switch and a range menu, the app's average day by day of week and by month, the shape of the day with the same switch, and the recorded identity behind the app">
+  <img src="docs/screenshots/tour/laptop-3-app-detail.png" alt="An app's detail page on the laptop: four stat cards, the daily trend with a Time and Opens switch and a range menu, the shape of the day with the same switch, the app's average day by day of week and by month, and the recorded identity behind the app">
 </picture>
 
 The heat map expanded to every recorded day, and Sync Status.
@@ -85,7 +85,7 @@ app accounts for.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/tour/phone-1-overview-light.png">
-  <img src="docs/screenshots/tour/phone-1-overview.png" alt="A phone's Overview: screen time and unlock cards, the daily trend, the heat map, the average day by day of week and by month, top apps and most opened by day, the hour of day, and attributed against unaccounted screen-on time">
+  <img src="docs/screenshots/tour/phone-1-overview.png" alt="A phone's Overview: screen time and unlock cards, the daily trend, the heat map, the hour of day, the average day by day of week and by month, top apps and most opened by day, and attributed against unaccounted screen-on time">
 </picture>
 
 <picture>
@@ -125,11 +125,10 @@ app accounts for.
   screen events, gets time in apps instead.
 - **Overview**: the latest day, the daily average and all history; the daily
   trend with every day well above trend marked; a six-month heat map,
-  expandable to every recorded day; the average day **by day of week** (with its
-  own range menu) beside the average day **by month** over the last twelve
-  months; the top apps and the most opened apps day
-  by day, each with its own 7d / 30d / 90d / All menu; the shape of the day;
-  and where the time went (laptop) or how much of screen-on any app accounts
+  expandable to every recorded day; the shape of the day; the average day
+  **by day of week** (with its own range menu) beside the average day **by
+  month** over the last twelve months; the top apps and the most opened apps
+  day by day, each with its own 7d / 30d / 90d / All menu; and where the time went (laptop) or how much of screen-on any app accounts
   for (phone).
 - **By App**: the top apps by time and by opens, and every app as a table or a
   grid of cards, with a search box that finds any app by its name, its name
@@ -347,7 +346,7 @@ lists the PC and every phone that has reported; each has the same pages.
 
 | Page | Shows |
 |---|---|
-| **Overview** | Latest day, daily average and all history; the trend; the heat map; the average day by day of week and by month; top and most opened apps by day; the shape of the day; where the time went |
+| **Overview** | Latest day, daily average and all history; the trend; the heat map; the shape of the day; the average day by day of week and by month; top and most opened apps by day; where the time went |
 | **By App** | Top apps by time and by opens, side by side, then every app as a table or a grid, with a search; click a name, a bar or a card to open the app |
 | **App detail** | One app's totals, sessions, per-day and per-hour time or opens at a switch, its average day by day of week and by month, and what was merged into it |
 | **Activity** | The heat map, expanded to every recorded day (from the Overview's Expand) |

@@ -39,6 +39,14 @@ export default function Loading() {
       >
         <SkHeatmap />
       </SkCard>
+
+      <SkCard
+        title="Shape of the day"
+        sub="Active time by hour of day, summed over all history."
+        aside={<SkCallout label="Busiest hour" detail="2 PM" value="19h 41m" />}
+      >
+        <SkPlot height={240} />
+      </SkCard>
       <SkRhythmCards sub="Average active time per day" />
       <SkCard
         title="Top apps by day"
@@ -53,13 +61,6 @@ export default function Loading() {
         aside={<SkRangeMenu />}
       >
         <SkStacked items={STACK_LEGEND} />
-      </SkCard>
-      <SkCard
-        title="Shape of the day"
-        sub="Active time by hour of day, summed over all history."
-        aside={<SkCallout label="Busiest hour" detail="2 PM" value="19h 41m" />}
-      >
-        <SkPlot height={240} />
       </SkCard>
       <SkCard title="Where the time went" sub="Every millisecond the sampler accounted for, and how.">
         <SkKindDonut

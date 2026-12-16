@@ -150,6 +150,8 @@ export default async function AppDetailPage({
         delay={240}
       />
 
+      <AppHourlyCard hourly={detail.hourly} opens={detail.hourlyOpens} delay={300} />
+
       {/* The overview's pair, for this app: zero on a recorded day it did not
           run, so the averages compare days rather than only its own days. */}
       <RhythmCards
@@ -158,8 +160,6 @@ export default async function AppDetailPage({
         sub={`Average time in ${detail.name} per day`}
         delay={330}
       />
-
-      <AppHourlyCard hourly={detail.hourly} opens={detail.hourlyOpens} delay={360} />
 
       <Card delay={480}>
         <CardTitle

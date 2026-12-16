@@ -146,6 +146,8 @@ export default async function AndroidAppDetailPage({
         delay={240}
       />
 
+      <AppHourlyCard hourly={detail.hourly} opens={detail.hourlyOpens} delay={300} />
+
       {/* The overview's pair, for this app: zero on a recorded day it did not
           run, so the averages compare days rather than only its own days. */}
       <RhythmCards
@@ -158,7 +160,6 @@ export default async function AndroidAppDetailPage({
         delay={330}
       />
 
-      <AppHourlyCard hourly={detail.hourly} opens={detail.hourlyOpens} delay={360} />
       {detail.members.length > 0 && (
         <Card delay={540}>
           <CardTitle sub="Apps you merged into this one. Their time and opens are counted here, on every page.">
