@@ -13,13 +13,15 @@ export default function Loading() {
   return (
     <>
       <SkPageHead title="By App" sub="31 apps across 27 days" />
-      <SkCard title="Top apps" sub="Named by the phone itself. Hover a bar for time, share and opens.">
-        <SkRanked />
-      </SkCard>
-      <SkCard title="Most opened" sub="Ranked by how often you opened it. Hover a bar for share and time.">
-        <SkRanked />
-        <SkMask><HomeRankNote names="Launcher" verb="is" opens="1,108" next="402" /></SkMask>
-      </SkCard>
+      <div className="grid grid--2">
+        <SkCard title="Top apps" sub="Named by the phone itself. Hover a bar for time, share and opens.">
+          <SkRanked />
+        </SkCard>
+        <SkCard title="Most opened" sub="Ranked by how often you opened it. Hover a bar for share and time.">
+          <SkRanked />
+          <SkMask><HomeRankNote names="Launcher" verb="is" opens="1,108" next="402" /></SkMask>
+        </SkCard>
+      </div>
       <SkCard
         title="Apps"
         aside={<SkViewToggle />}

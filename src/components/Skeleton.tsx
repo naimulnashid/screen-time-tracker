@@ -143,6 +143,20 @@ export function SkAppSearch() {
   );
 }
 
+/** An app chart's Time / Opens switch (components/MeasureToggle.tsx), on Time,
+ *  beside the range menu or headline figure it shares the head with. */
+export function SkMeasureControls({ children }: { children: ReactNode }) {
+  return (
+    <div className="card-controls">
+      <div className="view-toggle">
+        <span className="skeleton-chip" style={{ padding: '0.3rem 0.75rem' }}><SkText>Time</SkText></span>
+        <span style={{ padding: '0.3rem 0.75rem' }}><SkText>Opens</SkText></span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 /** By App's Table / Grid switch (components/AppsViews.tsx), on Table. */
 export function SkViewToggle() {
   return (

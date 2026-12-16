@@ -3,9 +3,12 @@
 import { useState } from 'react';
 import { DEFAULT_CHART_DAYS, type ChartRange } from '@/lib/scope';
 import type { StackPoint } from '@/lib/stack';
-import { formatCount, formatDayShort, formatDuration, formatOpens } from '@/lib/format';
+import { formatCount, formatDayShort, formatDuration, formatHourOfDay, formatOpens } from '@/lib/format';
+import { peakOf } from '@/lib/stack';
 import { Card, CardTitle } from './Card';
-import { StackedDailyChart, DailyTrendChart, DailyOpensChart, type StackSeriesDatum } from './Charts';
+import { StackedDailyChart, DailyTrendChart, DailyOpensChart, HourlyChart, HourlyOpensChart, type StackSeriesDatum } from './Charts';
+import { Callout } from './Callout';
+import { MeasureToggle, type Measure } from './MeasureToggle';
 import { RangeMenu } from './RangeMenu';
 import { HomeOpensNote } from './Notes';
 
@@ -66,12 +69,14 @@ export function RangedStackCard({
 }
 
 /**
- * An app's two day-by-day cards, time and opens, under ONE range: they are
- * read together (a tall time bar over a short opens bar is one long sitting),
- * so changing either menu moves both. Each range's heaviest day sits in its
- * subtitle.
+ * An app's Daily trend: time per day, or opens per day at the switch, under
+ * one range menu that both share. Each range's heaviest day sits in the
+ * subtitle, worded for the measure on screen.
+ *
+ * One card with a switch, not two stacked (owner, 2026-12-16). Hours and
+ * counts still never share an axis: the switch swaps the whole chart.
  */
-export function AppDailyCards({
+export function AppDailyCard({
   daily, opens, starts, name, delay,
 }: {
   daily: { date: string; active: number }[];
@@ -82,41 +87,71 @@ export function AppDailyCards({
   delay: number;
 }) {
   const [days, setDays] = useState<ChartRange>(DEFAULT_CHART_DAYS);
+  const [measure, setMeasure] = useState<Measure>('time');
   const from = starts[days];
   const shownDaily = daily.filter((d) => d.date >= from);
   const shownOpens = opens.filter((d) => d.date >= from);
   const heaviest = shownDaily.reduce<(typeof daily)[number] | null>((b, d) => (d.active > (b?.active ?? 0) ? d : b), null);
   const most = shownOpens.reduce<(typeof opens)[number] | null>((b, d) => (d.opens > (b?.opens ?? 0) ? d : b), null);
-  const menu = (label: string) => <RangeMenu value={days} onChange={setDays} label={label} />;
-  const none = (n: number) => (
-    <p className="prose-note">{n === 1 ? 'One day of data for this app in this range.' : 'Nothing recorded in this range.'}</p>
-  );
+  const time = measure === 'time';
+  const shown = time ? shownDaily.length : shownOpens.length;
+  const sub = time
+    ? `Time in ${name} per day.${heaviest ? ` Heaviest day ${formatDayShort(heaviest.date)}, ${formatDuration(heaviest.active)}.` : ''}`
+    : `How many times ${name} was opened each day.${most ? ` Most ${formatDayShort(most.date)}, ${formatOpens(most.opens)}.` : ''}`;
   return (
-    <>
-      <Card delay={delay}>
-        <CardTitle
-          sub={`Time in ${name} per day.${heaviest ? ` Heaviest day ${formatDayShort(heaviest.date)}, ${formatDuration(heaviest.active)}.` : ''}`}
-          aside={menu('Daily trend range')}
-        >
-          Daily trend
-        </CardTitle>
-        {shownDaily.length > 1 ? <DailyTrendChart data={shownDaily} /> : none(shownDaily.length)}
-      </Card>
+    <Card delay={delay}>
+      <CardTitle
+        sub={sub}
+        aside={
+          <div className="card-controls">
+            <MeasureToggle value={measure} onChange={setMeasure} label="Daily trend measure" />
+            <RangeMenu value={days} onChange={setDays} label="Daily trend range" />
+          </div>
+        }
+      >
+        Daily trend
+      </CardTitle>
+      {shown > 1 ? (
+        time ? <DailyTrendChart data={shownDaily} /> : <DailyOpensChart data={shownOpens} />
+      ) : (
+        <p className="prose-note">{shown === 1 ? 'One day of data for this app in this range.' : 'Nothing recorded in this range.'}</p>
+      )}
+    </Card>
+  );
+}
 
-      {/*
-        The same shape, counted in opens. Kept a separate card rather than a
-        second series on one axis: hours and counts on two scales invite
-        comparing bar heights that mean different things.
-      */}
-      <Card delay={delay + 60}>
-        <CardTitle
-          sub={`How many times ${name} was opened each day.${most ? ` Most ${formatDayShort(most.date)}, ${formatOpens(most.opens)}.` : ''}`}
-          aside={menu('Opens per day range')}
-        >
-          Opens per day
-        </CardTitle>
-        {shownOpens.length > 1 ? <DailyOpensChart data={shownOpens} /> : none(shownOpens.length)}
-      </Card>
-    </>
+/**
+ * An app's Shape of the day: time by hour, or opens by the hour each began,
+ * at the switch. The busiest hour follows the measure on screen.
+ */
+export function AppHourlyCard({
+  hourly, opens, delay,
+}: {
+  hourly: { hour: number; ms: number }[];
+  opens: { hour: number; opens: number }[];
+  delay: number;
+}) {
+  const [measure, setMeasure] = useState<Measure>('time');
+  const time = measure === 'time';
+  const busiest = peakOf(hourly, (h) => h.ms);
+  const busiestOpens = peakOf(opens, (h) => h.opens);
+  const callout = time
+    ? busiest && <Callout label="Busiest hour" detail={formatHourOfDay(busiest.hour)} value={formatDuration(busiest.ms)} />
+    : busiestOpens && <Callout label="Busiest hour" detail={formatHourOfDay(busiestOpens.hour)} value={formatOpens(busiestOpens.opens)} />;
+  return (
+    <Card delay={delay}>
+      <CardTitle
+        sub={time ? 'When this app is usually open.' : 'The hour an open began, not the hours it went on for.'}
+        aside={
+          <div className="card-controls">
+            <MeasureToggle value={measure} onChange={setMeasure} label="Shape of the day measure" />
+            {callout}
+          </div>
+        }
+      >
+        Shape of the day
+      </CardTitle>
+      {time ? <HourlyChart data={hourly} /> : <HourlyOpensChart data={opens} />}
+    </Card>
   );
 }

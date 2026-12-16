@@ -1,5 +1,5 @@
 import {
-  SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkRangeMenu, SkPlot, SkDataTable, SkMask,
+  SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkRangeMenu, SkMeasureControls, SkPlot, SkDataTable, SkMask,
   SkRhythmCards,
 } from '@/components/Skeleton';
 
@@ -18,17 +18,11 @@ export default function Loading() {
         <SkStat label="Typical session" value="25m 53s" sub="median, not mean" />
         <SkStat label="Longest" value="1h 38m" sub="single unbroken session" />
       </SkStats>
-      <SkCard title="Daily trend" sub="Time in Code Editor per day. Heaviest day Sep 24, 5h 30m." aside={<SkRangeMenu />}>
-        <SkPlot height={260} />
-      </SkCard>
-      <SkCard title="Opens per day" sub="How many times Code Editor was opened each day. Most Sep 16, 11 opens." aside={<SkRangeMenu />}>
+      <SkCard title="Daily trend" sub="Time in Code Editor per day. Heaviest day Sep 24, 5h 30m." aside={<SkMeasureControls><SkRangeMenu /></SkMeasureControls>}>
         <SkPlot height={260} />
       </SkCard>
       <SkRhythmCards sub="Average time in Code Editor per day" />
-      <SkCard title="Shape of the day" sub="When this app is usually open." aside={<SkCallout label="Busiest hour" detail="2 PM" value="9h 12m" />}>
-        <SkPlot height={240} />
-      </SkCard>
-      <SkCard title="When it gets opened" sub="The hour an open began, not the hours it went on for." aside={<SkCallout label="Busiest hour" detail="9 AM" value="18 opens" />}>
+      <SkCard title="Shape of the day" sub="When this app is usually open." aside={<SkMeasureControls><SkCallout label="Busiest hour" detail="2 PM" value="9h 12m" /></SkMeasureControls>}>
         <SkPlot height={240} />
       </SkCard>
       <SkCard title="Merged from" sub="Everything that resolved into this entry, so a merge is never silent.">

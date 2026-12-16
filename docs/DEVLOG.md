@@ -7,6 +7,23 @@ doc privately.
 
 ## After 1.0.0
 
+### One chart per question on the app page; By App's rankings side by side (2026-12-16)
+
+The owner's call. An app page drew Daily trend and Opens per day as two
+cards of one shape, and Shape of the day and When it gets opened likewise.
+Each pair is now one card with a Time / Opens switch (`MeasureToggle`,
+drawn as By App's Table / Grid switch), default Time. The old comment kept
+the two apart so hours and counts would not share an axis; the switch keeps
+that, since it swaps the whole chart. The trade: time and opens can no
+longer be read one above the other, which the old pair was argued for.
+
+By App's two rankings went side by side. That breaks "a full-width row
+each" on purpose: that rule protects time series read left to right, and a
+ranking of eight bars is read top to bottom, measured at 601px each with no
+sideways scroll at 1440px. The project site's demo already had the switch; it
+no longer renames the hour chart under Opens. Screen Time Native got both the
+same day.
+
 ### Search on By App (2026-12-16)
 
 The owner could not find an app on By App: there was no search, and Ctrl+F

@@ -1,4 +1,4 @@
-import { SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkRangeMenu, SkPlot, SkRhythmCards } from '@/components/Skeleton';
+import { SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkRangeMenu, SkMeasureControls, SkPlot, SkRhythmCards } from '@/components/Skeleton';
 
 /**
  * Phone app detail skeleton: the page's own markup (components/Skeleton.tsx).
@@ -15,17 +15,11 @@ export default function Loading() {
         <SkStat label="Typical session" value="6m 41s" sub="median, not mean" />
         <SkStat label="Longest" value="1h 52m" sub="single unbroken session" />
       </SkStats>
-      <SkCard title="Daily trend" sub="Time in Video per day. Heaviest day Sep 12, 3h 4m." aside={<SkRangeMenu />}>
-        <SkPlot height={260} />
-      </SkCard>
-      <SkCard title="Opens per day" sub="How many times Video was opened each day. Most Sep 20, 14 opens." aside={<SkRangeMenu />}>
+      <SkCard title="Daily trend" sub="Time in Video per day. Heaviest day Sep 12, 3h 4m." aside={<SkMeasureControls><SkRangeMenu /></SkMeasureControls>}>
         <SkPlot height={260} />
       </SkCard>
       <SkRhythmCards sub="Average time in Video per day" />
-      <SkCard title="Shape of the day" sub="When this app is usually open." aside={<SkCallout label="Busiest hour" detail="10 PM" value="7h 31m" />}>
-        <SkPlot height={240} />
-      </SkCard>
-      <SkCard title="When it gets opened" sub="The hour an open began, not the hours it went on for." aside={<SkCallout label="Busiest hour" detail="10 PM" value="22 opens" />}>
+      <SkCard title="Shape of the day" sub="When this app is usually open." aside={<SkMeasureControls><SkCallout label="Busiest hour" detail="10 PM" value="7h 31m" /></SkMeasureControls>}>
         <SkPlot height={240} />
       </SkCard>
     </>

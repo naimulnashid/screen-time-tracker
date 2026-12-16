@@ -13,12 +13,14 @@ export default function Loading() {
   return (
     <>
       <SkPageHead title="By App" sub="24 apps across 20 days" />
-      <SkCard title="Top apps" sub="Grouped by resolved app, not by executable path. Hover a bar for time, share and opens.">
-        <SkRanked />
-      </SkCard>
-      <SkCard title="Most opened" sub="Ranked by how often you switched to it. Hover a bar for share and time.">
-        <SkRanked />
-      </SkCard>
+      <div className="grid grid--2">
+        <SkCard title="Top apps" sub="Grouped by resolved app, not by executable path. Hover a bar for time, share and opens.">
+          <SkRanked />
+        </SkCard>
+        <SkCard title="Most opened" sub="Ranked by how often you switched to it. Hover a bar for share and time.">
+          <SkRanked />
+        </SkCard>
+      </div>
       <SkCard
         title="Apps"
         aside={<SkViewToggle />}

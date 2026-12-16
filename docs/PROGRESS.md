@@ -1111,6 +1111,12 @@ PR for Next 16.4.0 is left open as a separate decision.
 - [x] Checked on a scratch demo at 127.0.0.1:7850: list scrolled with the
       menu open, an app picked, both themes, no console errors.
 
+### 2026-12-16 - Time / Opens switches, rankings side by side
+
+The app page's opens-per-day and opens-by-hour cards folded into switches on
+Daily trend and Shape of the day; By App's two rankings share a row. Checked
+on the demo: both switches, laptop and phone, both themes, no sideways scroll.
+
 ### 2026-12-16 - search on By App
 
 A search box above By App's list, on the laptop and every phone, searching

@@ -163,6 +163,9 @@ export default async function AppsPage({
           apps, and this is the page the apps are on. No score cards follow --
           the totals are on the Overview, and a split into system and non-
           system time was dropped (2026-09-23) as not worth a row of its own. */}
+      {/* The two rankings side by side (owner, 2026-12-16): eight bars each
+          read fine at half width, unlike a time series. */}
+      <div className="grid grid--2">
       <Card delay={0}>
         <CardTitle sub="Grouped by resolved app, not by executable path. Hover a bar for time, share and opens.">
           Top apps
@@ -190,6 +193,7 @@ export default async function AppsPage({
           <MostOpenedChart data={mostOpened} />
         )}
       </Card>
+      </div>
 
       {everyApp.length === 0 ? (
         <Card delay={120}>

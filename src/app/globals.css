@@ -1392,6 +1392,10 @@ tbody tr:hover { background: var(--row-hover); }
 .view-toggle button:hover { color: var(--text); }
 .view-toggle button[data-active='true'] { color: var(--on-accent); background: var(--accent-fill); }
 
+/* A card head holding two controls: a Time / Opens switch beside a range
+   menu or a headline figure. */
+.card-controls { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+
 /* By App's search: one full-width row above the list (Onyx ui.md, Filters),
    drawn like the other inputs here, the magnifier inside the box. */
 .app-search {

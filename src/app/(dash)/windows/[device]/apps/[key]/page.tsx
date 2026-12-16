@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Card, CardTitle } from '@/components/Card';
-import { HourlyChart, HourlyOpensChart } from '@/components/Charts';
-import { AppDailyCards } from '@/components/RangedCharts';
+import { AppDailyCard, AppHourlyCard } from '@/components/RangedCharts';
 import {
   getAppDetail, earnsDetailPage, windowsLogoScope, getWindowsColourOverrides, getDaily,
 } from '@/lib/queries';
@@ -10,8 +9,6 @@ import { RhythmCards } from '@/components/RhythmCards';
 import { rhythmPoints } from '@/lib/rhythm';
 import { fillDays } from '@/lib/trend';
 import { AppIcon } from '@/components/AppIcon';
-import { Callout } from '@/components/Callout';
-import { peakOf } from '@/lib/stack';
 import { logoUrl, needsLightPlate, lookName } from '@/lib/app-logo';
 import { RenameApp } from '@/components/RenameApp';
 import { UnmergeButton } from '@/components/AppMenu';
@@ -22,7 +19,7 @@ import { windowsSlug } from '@/lib/config';
 import { decodeSegment } from '@/lib/slug';
 import { ALL_HISTORY, rangeStarts } from '@/lib/scope';
 import {
-  formatDuration, formatPercent, formatHourOfDay, formatOpens,
+  formatDuration, formatPercent,
 } from '@/lib/format';
 import type { Metadata } from 'next';
 import { windowsAppTitle } from '@/lib/page-title';
@@ -86,10 +83,6 @@ export default async function AppDetailPage({
     );
   }
 
-  // Each hourly chart's headline figure, for the top right of its card. The
-  // by-day charts put theirs in their subtitle, beside their range menu.
-  const busiest = peakOf(detail.hourly, (h) => h.ms);
-  const busiestOpens = peakOf(detail.hourlyOpens, (h) => h.opens);
   const look = lookName(detail.name, detail.baseName, laptop);
   const ownColour = getWindowsColourOverrides().get(detail.key);
 
@@ -143,13 +136,13 @@ export default async function AppDetailPage({
       </div>
 
       {/*
-        Time and opens per day, under one range. They are the pair worth
+        Time or opens per day, at a switch, under one range. They are the pair worth
         reading TOGETHER: a tall time bar over a short opens bar is one long
         sitting, and a short time bar over a tall opens bar is compulsive
         checking. Windows makes the distinction sharper than the phone does,
         because alt-tab is cheap: a browser can hold an hour across forty opens.
       */}
-      <AppDailyCards
+      <AppDailyCard
         daily={detail.daily}
         opens={detail.dailyOpens}
         starts={rangeStarts(detail.latestDate)}
@@ -166,33 +159,7 @@ export default async function AppDetailPage({
         delay={330}
       />
 
-      <Card delay={360}>
-        <CardTitle
-          sub="When this app is usually open."
-          aside={
-            busiest && (
-              <Callout label="Busiest hour" detail={formatHourOfDay(busiest.hour)} value={formatDuration(busiest.ms)} />
-            )
-          }
-        >
-          Shape of the day
-        </CardTitle>
-        <HourlyChart data={detail.hourly} />
-      </Card>
-
-      <Card delay={420}>
-        <CardTitle
-          sub="The hour an open began, not the hours it went on for."
-          aside={
-            busiestOpens && (
-              <Callout label="Busiest hour" detail={formatHourOfDay(busiestOpens.hour)} value={formatOpens(busiestOpens.opens)} />
-            )
-          }
-        >
-          When it gets opened
-        </CardTitle>
-        <HourlyOpensChart data={detail.hourlyOpens} />
-      </Card>
+      <AppHourlyCard hourly={detail.hourly} opens={detail.hourlyOpens} delay={360} />
 
       <Card delay={480}>
         <CardTitle

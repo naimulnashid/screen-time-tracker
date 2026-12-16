@@ -9,6 +9,11 @@ each change -- what was measured, and what it overturned -- is in
 ## [Unreleased]
 
 ### Added
+- **A Time / Opens switch on an app's Daily trend and Shape of the day.** Each
+  card draws time by default and the same chart in opens at the switch, with
+  its subtitle and busiest figure to match; the Daily trend's range menu
+  applies to both. This replaces the separate Opens per day and When it gets
+  opened cards.
 - **Search on By App.** A box above the app list keeps the apps whose name,
   name before a rename, or key (a phone app's package) holds every word you
   type, ignoring case and accents. It looks through every app, the ones
@@ -30,6 +35,7 @@ each change -- what was measured, and what it overturned -- is in
   does (only one drain may run against an inbox). Absent, it drains as before.
 
 ### Changed
+- **By App's Top apps and Most opened sit side by side**, above the app list.
 - **Dependencies bumped**: Next 16.4.6, React and React DOM 19.3.1, Recharts
   3.11.3, Geist 1.9.2 and type updates (Dependabot #16, #17).
 - **Project site on Astro 7.4.7** (was 7.3.8), which closes two Astro

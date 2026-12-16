@@ -499,7 +499,6 @@ function drawHour(d) {
   const vals = shape.map((v) => (total * v) / sum);
   const peakH = vals.indexOf(Math.max(...vals));
   const fmtV = m === 'time' ? dur : (v) => `${count(v)} opens`;
-  document.getElementById('v-hour-title').textContent = m === 'time' ? 'Shape of the day' : 'When it gets opened';
   document.getElementById('v-hour').innerHTML =
     callout('Busiest hour', hourLabel(peakH), fmtV(vals[peakH])) +
     bars(vals, vals.map((_, h) => hourLabel(h)), {

@@ -167,6 +167,9 @@ export default async function AndroidAppsPage({
 
       {/* The rankings lead, as on the laptop's By App. No score cards: the
           totals, screen-on and unlocks, are on the Overview. */}
+      {/* The two rankings side by side (owner, 2026-12-16): eight bars each
+          read fine at half width, unlike a time series. */}
+      <div className="grid grid--2">
       <Card delay={0}>
         <CardTitle sub="Named by the phone itself. Hover a bar for time, share and opens.">
           Top apps
@@ -202,6 +205,7 @@ export default async function AndroidAppsPage({
           />
         )}
       </Card>
+      </div>
 
       {everyApp.length === 0 ? (
         <Card delay={120}>

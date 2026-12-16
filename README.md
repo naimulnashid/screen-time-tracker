@@ -50,7 +50,7 @@ Every app, ranked by time and by opens in its brand colour, then listed.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/tour/laptop-2-by-app-light.png">
-  <img src="docs/screenshots/tour/laptop-2-by-app.png" alt="The laptop's By App page: top apps and most opened as bar charts, above the app table with time, opens and days">
+  <img src="docs/screenshots/tour/laptop-2-by-app.png" alt="The laptop's By App page: top apps and most opened as bar charts side by side, above the app search and the app table with time, opens and days">
 </picture>
 
 The same list as a grid of cards.
@@ -60,12 +60,12 @@ The same list as a grid of cards.
   <img src="docs/screenshots/tour/laptop-2-by-app-grid.png" alt="The laptop's By App page in grid view: one card per app with its initial, name, total time, opens and active days">
 </picture>
 
-One app: its total, opens, typical and longest session, time and opens per day
-under one range menu, per hour, and the paths it was resolved from.
+One app: its total, opens, typical and longest session, time per day and per
+hour, each switching to opens, and the paths it was resolved from.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/tour/laptop-3-app-detail-light.png">
-  <img src="docs/screenshots/tour/laptop-3-app-detail.png" alt="An app's detail page on the laptop: four stat cards, daily trend and opens per day bar charts with range menus, the app's average day by day of week and by month, two hour-of-day charts, and the recorded identity behind the app">
+  <img src="docs/screenshots/tour/laptop-3-app-detail.png" alt="An app's detail page on the laptop: four stat cards, the daily trend with a Time and Opens switch and a range menu, the app's average day by day of week and by month, the shape of the day with the same switch, and the recorded identity behind the app">
 </picture>
 
 The heat map expanded to every recorded day, and Sync Status.
@@ -90,12 +90,12 @@ app accounts for.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/tour/phone-2-by-app-light.png">
-  <img src="docs/screenshots/tour/phone-2-by-app.png" alt="A phone's By App page: top apps and most opened, above every app the phone reported with its package name">
+  <img src="docs/screenshots/tour/phone-2-by-app.png" alt="A phone's By App page: top apps and most opened side by side, above the app search and every app the phone reported with its package name">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/tour/phone-3-app-detail-light.png">
-  <img src="docs/screenshots/tour/phone-3-app-detail.png" alt="An app's detail page on a phone: totals, time and opens per day, its average day by day of week and by month, and two hour-of-day charts">
+  <img src="docs/screenshots/tour/phone-3-app-detail.png" alt="An app's detail page on a phone: totals, the daily trend and the shape of the day each with a Time and Opens switch, and its average day by day of week and by month">
 </picture>
 
 <picture>
@@ -135,9 +135,9 @@ app accounts for.
   grid of cards, with a search box that finds any app by its name, its name
   before a rename or its package (`/` or Ctrl+F jumps to it). **Hide** an app from the list (every total still counts it),
   or **merge** one app into another and separate it again.
-- **App detail**: total, opens, typical and longest session, time and opens
-  per day under one range menu, its average day by day of week and by month,
-  per hour, and what was merged into it.
+- **App detail**: total, opens, typical and longest session, time per day
+  under a range menu and per hour, each with a Time / Opens switch, its
+  average day by day of week and by month, and what was merged into it.
 - **Opens are visits**, not raw sessions: switching away and straight back, or
   moving between screens of one app, counts once.
 - **Rename any app and choose its colour**, stored with the history.
@@ -348,8 +348,8 @@ lists the PC and every phone that has reported; each has the same pages.
 | Page | Shows |
 |---|---|
 | **Overview** | Latest day, daily average and all history; the trend; the heat map; the average day by day of week and by month; top and most opened apps by day; the shape of the day; where the time went |
-| **By App** | Top apps by time and by opens, then every app as a table or a grid, with a search; click a name, a bar or a card to open the app |
-| **App detail** | One app's totals, sessions, per-day and per-hour time and opens, its average day by day of week and by month, and what was merged into it |
+| **By App** | Top apps by time and by opens, side by side, then every app as a table or a grid, with a search; click a name, a bar or a card to open the app |
+| **App detail** | One app's totals, sessions, per-day and per-hour time or opens at a switch, its average day by day of week and by month, and what was merged into it |
 | **Activity** | The heat map, expanded to every recorded day (from the Overview's Expand) |
 | **Sync Status** | Whether collection is running, what is stored, and every run |
 
