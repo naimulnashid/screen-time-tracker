@@ -149,8 +149,8 @@ export function SkMeasureControls({ children }: { children: ReactNode }) {
   return (
     <div className="card-controls">
       <div className="view-toggle">
-        <span className="skeleton-chip" style={{ padding: '0.3rem 0.75rem' }}><SkText>Time</SkText></span>
-        <span style={{ padding: '0.3rem 0.75rem' }}><SkText>Opens</SkText></span>
+        <span className="skeleton-chip" style={{ padding: '0.3rem 0.75rem' }}><SkText>&#9719; Time</SkText></span>
+        <span style={{ padding: '0.3rem 0.75rem' }}><SkText>&#8599; Opens</SkText></span>
       </div>
       {children}
     </div>

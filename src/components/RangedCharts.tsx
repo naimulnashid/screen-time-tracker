@@ -104,7 +104,7 @@ export function AppDailyCard({
         sub={sub}
         aside={
           <div className="card-controls">
-            <MeasureToggle value={measure} onChange={setMeasure} label="Daily trend measure" />
+            <MeasureToggle value={measure} onChange={setMeasure} label="Daily trend" />
             <RangeMenu value={days} onChange={setDays} label="Daily trend range" />
           </div>
         }
@@ -144,7 +144,7 @@ export function AppHourlyCard({
         sub={time ? 'When this app is usually open.' : 'The hour an open began, not the hours it went on for.'}
         aside={
           <div className="card-controls">
-            <MeasureToggle value={measure} onChange={setMeasure} label="Shape of the day measure" />
+            <MeasureToggle value={measure} onChange={setMeasure} label="Shape of the day" />
             {callout}
           </div>
         }

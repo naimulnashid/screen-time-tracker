@@ -127,3 +127,23 @@ export function CloseIcon(p: IconProps) {
     </Svg>
   );
 }
+
+/** A clock: the Time measure. */
+export function ClockIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </Svg>
+  );
+}
+
+/** A window with an arrow out of it: the Opens measure, an app brought up. */
+export function OpenIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M10 4.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-4" />
+      <path d="M14 4.5h5.5V10M19.5 4.5 11 13" />
+    </Svg>
+  );
+}
