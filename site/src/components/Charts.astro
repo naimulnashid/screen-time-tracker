@@ -53,7 +53,7 @@ const ranges = [
           <div class="viz-bar">
             <p>An average day, never a total.</p>
             <label class="range"><Icon name="clock" /><span class="visually-hidden">Range</span>
-              <select id="r-week">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select>
+              <select id="r-week">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select><Icon name="chevronDown" class="chevron" />
             </label>
           </div>
           <div class="chart" id="v-week"></div>
@@ -72,7 +72,7 @@ const ranges = [
         <div class="viz-tools">
           <div class="mini-seg" role="radiogroup" aria-label="Measure" data-for="stack"></div>
           <label class="range"><Icon name="clock" /><span class="visually-hidden">Range</span>
-            <select id="r-stack">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select>
+            <select id="r-stack">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select><Icon name="chevronDown" class="chevron" />
           </label>
         </div>
         <div class="chart" id="v-stack"></div>
@@ -106,7 +106,7 @@ const ranges = [
         <div class="viz-tools">
           <div class="mini-seg" role="radiogroup" aria-label="Measure" data-for="app"></div>
           <label class="range"><Icon name="clock" /><span class="visually-hidden">Range</span>
-            <select id="r-app">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select>
+            <select id="r-app">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select><Icon name="chevronDown" class="chevron" />
           </label>
         </div>
         <div class="chart" id="v-app"></div>
