@@ -110,6 +110,17 @@ app accounts for.
 
 </details>
 
+**Screen Time Reporter**, the optional Android app that sends a phone's usage
+to the dashboard: on first launch, syncing on its own, and with the cloud
+inbox on. It has one theme, dark, and these settings are invented too
+(`npm run demo:phone-shots`).
+
+<p>
+  <img src="docs/screenshots/android-reporter-setup.webp" width="32%" alt="Screen Time Reporter on first launch: not set up yet, usage access required with a Grant button, and the fields for the dashboard address and token">
+  <img src="docs/screenshots/android-reporter-status.webp" width="32%" alt="Screen Time Reporter working: synced 12 minutes ago, sending to the PC on this network every 6 hours on Wi-Fi only, on a phone that keeps ten days, with a Sync now button">
+  <img src="docs/screenshots/android-reporter-inbox.webp" width="32%" alt="Screen Time Reporter's lower half: the cloud inbox on with the PC's key, the background sync interval from 1 hour to daily, the mobile data switch, and Full resync">
+</p>
+
 ## Features
 
 - **Foreground time on Windows**, sampled every 2 seconds without elevation,
@@ -118,8 +129,8 @@ app accounts for.
   single-file backup is written after every ingest. It can also read the
   standalone [Screen Time Native](https://github.com/naimulnashid/screen-time-native)
   app's database instead of running its own sampler.
-- **Screen time on Android phones (optional)**: a dependency-free reporter app
-  rebuilds sessions, screen-on time and unlocks from Android's usage events and
+- **Screen time on Android phones (optional)**: **Screen Time Reporter**, a
+  dependency-free app in this repository, rebuilds sessions, screen-on time and unlocks from Android's usage events and
   sends them every few hours, straight to the dashboard or through an
   end-to-end encrypted cloud inbox. A phone below Android 9, which records no
   screen events, gets time in apps instead.
@@ -524,9 +535,13 @@ npm run demo
 The first writes a synthetic laptop and phone into `demo/` (gitignored); the
 second serves them on `http://localhost:7849` from the current build, signed in
 with the `DASHBOARD_PASSWORD` in your `.env.local`. `npm run demo:shots` retakes
-every screenshot above: it builds a scratch copy beside the repo, seeds the
+every dashboard screenshot above: it builds a scratch copy beside the repo, seeds the
 demo, serves it with a throwaway password and captures every page in headless
 Edge, dark then light, in one run.
+
+`npm run demo:phone-shots` retakes the phone app's three on an Android emulator,
+which it boots and stops itself, and never touches a phone on USB. It needs the
+Android SDK, a virtual device and a debug build of the app (next section).
 
 ### Building the phone app
 

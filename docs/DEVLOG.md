@@ -7,6 +7,16 @@ doc privately.
 
 ## After 1.0.0
 
+### The Reporter gets its own section and screenshots (2026-12-22)
+
+The owner asked why the site did not mention the Android app. It did, but only
+as one install step and an unnamed "Phone app" button. It now has a section of
+its own after Features, and a header link where there is room, on the pattern
+of the sibling Data Usage site from the same day. Three screenshots, on the
+site and in the README, come from `npm run demo:phone-shots`
+(`scripts/make-phone-screenshots.ts`, ported from the sibling): a read-only
+emulator, invented settings, and no phone on USB is ever touched.
+
 ### The project site follows its sibling's rework (2026-12-22)
 
 The owner reworked the AI Usage site and asked for what applied here.

@@ -3,8 +3,10 @@ import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { LINKS } from '../lib/site';
 
-const nav = [
+const nav: { href: string; label: string; wide?: boolean }[] = [
   { href: '#features', label: 'Features' },
+  // Only where six links fit on the line; the menu always has it.
+  { href: '#phone-app', label: 'Phone app', wide: true },
   { href: '#charts', label: 'Charts' },
   { href: '#how', label: 'How it works' },
   { href: '#install', label: 'Install' },
@@ -21,7 +23,7 @@ const nav = [
 
     <!-- Links on the left, actions on the right: Onyx's top bar order. -->
     <nav class="nav-wide" aria-label="Main">
-      <ul>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+      <ul>{nav.map((item) => <li class:list={{ 'wide-only': item.wide }}><a href={item.href}>{item.label}</a></li>)}</ul>
     </nav>
 
     <div class="header-end">
@@ -128,6 +130,12 @@ const nav = [
 
   .nav-wide a:hover {
     color: var(--text);
+  }
+
+  @media (max-width: 1099px) {
+    .nav-wide .wide-only {
+      display: none;
+    }
   }
 
   .header-github {
