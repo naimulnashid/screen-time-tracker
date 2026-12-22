@@ -4,7 +4,7 @@
  * Why an inbox at all: a phone used to post straight to this dashboard on the
  * LAN, so its address changed with every router reboot and every other house,
  * and nothing could be sent while the laptop was off. The inbox is a fixed
- * HTTPS address (a Supabase Edge Function, `supabase/functions/inbox`) that
+ * HTTPS address (a Supabase Edge Function, in screen-time-native's `supabase/`) that
  * the phone posts to from anywhere; the laptop empties it on the hourly
  * ingest and on Sync now, through the same `payloadProblem` + `ingestAndroid`
  * a direct upload goes through.
@@ -13,7 +13,7 @@
  * key whose private half lives only on this machine (`inbox.keyPath` in
  * config, never in the repo), so the inbox holds ciphertext and a device id.
  *
- * ENVELOPE, version 1 (the Android app's Sealer.kt writes the same bytes):
+ * ENVELOPE, version 1 (the phone app's Sealer.kt, in screen-time-native, writes the same bytes):
  *
  *   "STI1"                 4 bytes   magic, and the version
  *   ephemeral public key  65 bytes   uncompressed P-256 point, new per upload

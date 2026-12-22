@@ -7,6 +7,18 @@ doc privately.
 
 ## After 1.0.0
 
+### The phone app and the inbox function move out (2026-12-22)
+
+`android/`, `supabase/`, the emulator screenshot script, their tests and their
+CI jobs are in [screen-time-native](https://github.com/naimulnashid/screen-time-native) now, whose **Add a phone…** gives a
+phone the inbox address and the PC's key by itself. The owner wants to be able to
+retire this project without stranding the phones. This dashboard still takes
+direct uploads, hands out the inbox key and can drain an inbox, all unchanged:
+the app asks the same address for the same reply. The Kotlin-to-PC envelope
+check moved too, and opens them with the native app's code; this side's format
+is still pinned by the self-test. The recovery kit and the drill no longer look
+for the APK signing key.
+
 ### The Reporter gets its own section and screenshots (2026-12-22)
 
 The owner asked why the site did not mention the Android app. It did, but only

@@ -16,13 +16,11 @@ keep it working for its one real use, and keep it honest about its numbers.
 ```bash
 npm run typecheck
 npm run selftest     # no device or database needed
-npm run test:inbox-function
 ```
 
-A change to the phone app also runs `./gradlew testDebugUnitTest` in
-`android/`. CI runs all of these, plus a production build, a PowerShell 5.1
-check, the APK build, a check that envelopes sealed by the phone's code open
-with the laptop's, and a Deno type-check of the inbox function. **Read [`docs/DEVLOG.md`](docs/DEVLOG.md) before changing anything**:
+CI runs both, plus a production build and a PowerShell 5.1 check. The phone app
+and the cloud inbox's function are in [Screen Time (native)](https://github.com/naimulnashid/screen-time-native); changes to
+them go there. **Read [`docs/DEVLOG.md`](docs/DEVLOG.md) before changing anything**:
 it records why the numbers are computed the way they are, and which parts are
 rules rather than taste.
 

@@ -22,12 +22,12 @@ const shots = [
   {
     src: setup,
     caption: 'First launch',
-    alt: 'Screen Time Reporter on first launch: not set up yet, usage access required with a Grant button, and the fields for the dashboard address and token',
+    alt: 'Screen Time Reporter on first launch: not set up yet, usage access required with a Grant button, and the fields for the PC\'s address and token',
   },
   {
     src: status,
     caption: 'Syncing on its own',
-    alt: 'Screen Time Reporter working: synced 12 minutes ago, sending to the PC on this network every 6 hours on Wi-Fi only, on a phone that keeps ten days, with a Sync now button',
+    alt: 'Screen Time Reporter working: synced 12 minutes ago through the cloud inbox, every 6 hours on Wi-Fi only, on a phone that keeps ten days, with a Sync now button',
   },
   {
     src: inbox,
@@ -51,7 +51,7 @@ const images = await Promise.all(
       <p class="lead">Only an app on the phone can read its usage events. This small one rebuilds them into screen time and sends it to your PC.</p>
       <ul>{points.map((p) => <li><Icon name={p.icon} /><span set:html={p.text} /></li>)}</ul>
       <div class="buttons">
-        <a class="button button-primary" href={LINKS.releases}><Icon name="download" /> Get the app</a>
+        <a class="button button-primary" href={LINKS.phoneApp}><Icon name="download" /> Get the app</a>
         <a class="button button-secondary" href={LINKS.phone}><Icon name="arrowRight" /> Phone setup</a>
       </div>
     </div>

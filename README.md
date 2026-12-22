@@ -112,12 +112,12 @@ app accounts for.
 
 **Screen Time Reporter**, the optional Android app that sends a phone's usage
 to the dashboard: on first launch, syncing on its own, and with the cloud
-inbox on. It has one theme, dark, and these settings are invented too
-(`npm run demo:phone-shots`).
+inbox on. It has one theme, dark, and these settings are invented too. The app
+and its source are in [Screen Time (native)](https://github.com/naimulnashid/screen-time-native).
 
 <p>
-  <img src="docs/screenshots/android-reporter-setup.webp" width="32%" alt="Screen Time Reporter on first launch: not set up yet, usage access required with a Grant button, and the fields for the dashboard address and token">
-  <img src="docs/screenshots/android-reporter-status.webp" width="32%" alt="Screen Time Reporter working: synced 12 minutes ago, sending to the PC on this network every 6 hours on Wi-Fi only, on a phone that keeps ten days, with a Sync now button">
+  <img src="docs/screenshots/android-reporter-setup.webp" width="32%" alt="Screen Time Reporter on first launch: not set up yet, usage access required with a Grant button, and the fields for the PC's address and token">
+  <img src="docs/screenshots/android-reporter-status.webp" width="32%" alt="Screen Time Reporter working: synced 12 minutes ago through the cloud inbox, every 6 hours on Wi-Fi only, on a phone that keeps ten days, with a Sync now button">
   <img src="docs/screenshots/android-reporter-inbox.webp" width="32%" alt="Screen Time Reporter's lower half: the cloud inbox on with the PC's key, the background sync interval from 1 hour to daily, the mobile data switch, and Full resync">
 </p>
 
@@ -130,7 +130,7 @@ inbox on. It has one theme, dark, and these settings are invented too
   standalone [Screen Time Native](https://github.com/naimulnashid/screen-time-native)
   app's database instead of running its own sampler.
 - **Screen time on Android phones (optional)**: **Screen Time Reporter**, a
-  dependency-free app in this repository, rebuilds sessions, screen-on time and unlocks from Android's usage events and
+  dependency-free app from [Screen Time (native)](https://github.com/naimulnashid/screen-time-native), rebuilds sessions, screen-on time and unlocks from Android's usage events and
   sends them every few hours, straight to the dashboard or through an
   end-to-end encrypted cloud inbox. A phone below Android 9, which records no
   screen events, gets time in apps instead.
@@ -169,12 +169,11 @@ inbox on. It has one theme, dark, and these settings are invented too
   The code refuses to put it on `C:\`, since surviving a reset is the point.
 - **Optional, for phones:** Android 8.1 or newer (`minSdk` 27). Below Android
   9 a phone records no screen-on or unlock events, so its pages show time in
-  apps instead of screen time. Building the APK yourself needs JDK 17 or
-  Android Studio.
+  apps instead of screen time.
 
 There is no installer for the dashboard: it is cloned and built. The phone
-app's signed APK is attached to each
-[release](https://github.com/naimulnashid/screen-time-tracker/releases/latest).
+app's signed APK is attached to each [Screen Time (native)
+release](https://github.com/naimulnashid/screen-time-native/releases/latest).
 
 ### 1. Install and build the dashboard
 
@@ -227,11 +226,11 @@ in `config/collector.json`.
 
 ### 3. Add an Android phone (optional)
 
-1. Download the signed APK from the
-   [latest release](https://github.com/naimulnashid/screen-time-tracker/releases/latest)
+1. Download the signed APK from the latest [Screen Time (native)
+   release](https://github.com/naimulnashid/screen-time-native/releases/latest)
    and install it; Android asks you to allow installs from your browser or
-   file manager. It is not on the Play Store. To build it yourself, see
-   [Building the phone app](#building-the-phone-app).
+   file manager. It is not on the Play Store. The app and its source moved to
+   that repository on 2026-12-22, and work with this dashboard as before.
 2. In the app, tap **Grant** beside *Usage access* and enable *Screen Time
    Reporter*.
 3. Enter the dashboard's address (`http://<your PC's LAN IP>:7844`) and your
@@ -305,9 +304,10 @@ only the PC has (P-256 ECDH, AES-256-GCM), with your ingest token mixed into
 the key derivation, so the inbox cannot forge one either. It sees an upload's
 size, its time and the phone's random device id. The format is written out at
 the top of `src/lib/inbox.ts`. It runs on Supabase's free tier as one Edge
-Function and two tables, in `supabase/`.
+Function and two tables, in [Screen Time (native)'s
+`supabase/`](https://github.com/naimulnashid/screen-time-native/tree/main/supabase).
 
-1. Create a Supabase project. Run `supabase/migrations/*.sql` in order in its
+1. Create a Supabase project. From that repository, run `supabase/migrations/*.sql` in order in its
    SQL editor, and deploy the function with JWT verification off (it checks
    its own tokens):
 
@@ -335,7 +335,7 @@ Function and two tables, in `supabase/`.
    ```
 
 4. Rebuild and restart the dashboard. On the phone, at home, tap **Set up from
-   the dashboard**: the app fetches the inbox address and the PC's key over the
+   the PC**: the app fetches the inbox address and the PC's key over the
    LAN, never from the inbox, and shows the key's fingerprint, which `npm run
    inbox -- key` prints too.
 
@@ -511,16 +511,11 @@ PowerShell ones in Windows PowerShell or PowerShell 7.
 | Install dependencies | `npm ci` |
 | Typecheck | `npm run typecheck` |
 | Self-test, no device or database needed | `npm run selftest` |
-| The cloud inbox function, against an in-memory database | `npm run test:inbox-function` |
-| The phone app's unit tests, from `android/` (Android Studio's JDK as `JAVA_HOME`) | `./gradlew testDebugUnitTest` |
-| Then open the envelopes those tests sealed, with the laptop's code | `npx tsx scripts/open-kotlin-envelopes.ts` |
 | Production build | `npm run build` |
 | Development server on port 7844 (stop the logon-task server first: they share `.next`) | `npm run dev` |
 | The reset drill, against your real backup | `npm run drill` |
 
-CI runs all of these but the drill, plus a production build, a PowerShell
-5.1 check, the APK build and a Deno type-check of the inbox function, on
-every push.
+CI runs all of these but the drill, plus a PowerShell 5.1 check, on every push.
 
 ### Trying it without your own data
 
@@ -538,28 +533,6 @@ with the `DASHBOARD_PASSWORD` in your `.env.local`. `npm run demo:shots` retakes
 every dashboard screenshot above: it builds a scratch copy beside the repo, seeds the
 demo, serves it with a throwaway password and captures every page in headless
 Edge, dark then light, in one run.
-
-`npm run demo:phone-shots` retakes the phone app's three on an Android emulator,
-which it boots and stops itself, and never touches a phone on USB. It needs the
-Android SDK, a virtual device and a debug build of the app (next section).
-
-### Building the phone app
-
-From `android\`, with a JDK as `JAVA_HOME` (Android Studio's bundled one
-works):
-
-```bash
-cd android && ./gradlew assembleDebug
-```
-
-Install `app/build/outputs/apk/debug/app-debug.apk`, for example with `adb
-install`. A self-built copy is signed with a different key, so it cannot
-install over the released one without uninstalling first, and uninstalling
-resets the phone's device id (fold the old entry back with `npm run
-android:merge`). To sign your own release builds, point
-`android/keystore.properties` (gitignored) at your keystore with `storeFile`,
-`storePassword`, `keyAlias` and `keyPassword`, then run `./gradlew
-assembleRelease lintRelease`.
 
 **Before changing anything, read [`docs/DEVLOG.md`](docs/DEVLOG.md)**, the
 day-by-day design record. `scripts/research/` holds the measurements that

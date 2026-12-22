@@ -23,7 +23,7 @@ That data is personal, and the defaults are chosen accordingly:
 | Guessing the password | Wrong guesses are counted: a per-client lockout after 5, and a global budget of 30 per 15 minutes that a spoofed `X-Forwarded-For` cannot escape. |
 | A copied session cookie | `httpOnly`, 30 days, HMAC-signed with a key derived from the password by PBKDF2 (200,000 iterations). A copied cookie can still be used to test guesses offline, but each one costs that derivation, so a long random password is what keeps it safe. Rotating the password revokes every session. |
 | The phone's uploads | A separate bearer token (`ANDROID_INGEST_TOKEN`), also fail-closed. Bodies are capped on the wire (8 MB) and after decompression (64 MB), and payload shapes are validated. |
-| The phone sending to the wrong place | The app refuses cleartext HTTP to anything outside private, loopback and link-local ranges (carrier-grade NAT included). |
+| The phone sending to the wrong place | The app, in [Screen Time (native)](https://github.com/naimulnashid/screen-time-native), refuses cleartext HTTP to anything outside private, loopback and link-local ranges (carrier-grade NAT included). |
 | Cross-site requests | State-changing requests from another origin -- including another port on `localhost` -- are refused. `SameSite=Lax` cookies. |
 | Browser hardening | Content-Security-Policy, `frame-ancestors 'none'`, `nosniff`, `no-referrer`, a restrictive Permissions-Policy. SVG logos are served sandboxed. |
 | Window titles | **Never captured.** A title can name the document, page or person on screen; this records the app and the duration only. |

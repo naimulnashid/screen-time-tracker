@@ -13,7 +13,7 @@
  *
  * Setting one up, once: create a Supabase project (or reuse the sibling Data
  * Usage Tracker's: one function serves both), apply
- * supabase/migrations/*.sql, deploy supabase/functions/inbox with JWT
+ * the migrations and deploy the function in screen-time-native's supabase/ with JWT
  * verification OFF, set `inbox` in config/collector.json, then `keygen`,
  * `drain-token`, and run what `sql` prints in the project's SQL editor.
  *

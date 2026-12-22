@@ -21,7 +21,7 @@
     "                 recovery folder unless secretsDir says otherwise.",
     "",
     "  secretsDir     optional: where the recovery kit copies .env.local and",
-    "                 android/keystore.properties, and where npm run drill",
+    "                 the inbox key, and where npm run drill",
     "                 looks for them. Defaults to <scratchDir>\\recovery. Must",
     "                 be off the system drive and NOT synced to a cloud.",
     "",

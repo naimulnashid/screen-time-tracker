@@ -35,6 +35,9 @@ each change -- what was measured, and what it overturned -- is in
   does (only one drain may run against an inbox). Absent, it drains as before.
 
 ### Changed
+- **Screen Time Reporter and the cloud inbox's function moved to
+  [screen-time-native](https://github.com/naimulnashid/screen-time-native)**, which can now set phones up by itself. They
+  work with this dashboard as before; releases here no longer carry the APK.
 - **Two-way switches read as one control**: Time | Opens and Table | Grid sit
   in one outline with a hairline between the options, and the active one is
   named in the accent instead of filled.

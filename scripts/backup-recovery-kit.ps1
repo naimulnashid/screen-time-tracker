@@ -24,11 +24,6 @@
          backup to restore. Only the ones git does NOT hold are copied: a
          private fork that commits them and pushes needs no copy at all.
 
-      4. THE APK SIGNING KEY. The .jks must sit off the system drive (the
-         drill checks); android\keystore.properties, which names it and holds
-         its passwords, is gitignored and copied to the secrets folder. Without
-         the key a new release cannot install over the old one.
-
     ------------------------------------------------------------------------
     THE DESTINATIONS ARE DIFFERENT ON PURPOSE.
 
@@ -174,23 +169,6 @@ if ($SkipSecrets) {
         Write-Info "plaintext, local disk only -- not uploaded anywhere"
     }
 
-    # The APK signing properties. The key itself must already sit off the
-    # system drive; a key on C:\ would die with the reset, so say so.
-    $ksProps = Join-Path $repo 'android\keystore.properties'
-    if (Test-Path $ksProps) {
-        if (-not (Test-Path $secretDir)) { New-Item -ItemType Directory -Path $secretDir -Force | Out-Null }
-        Copy-Item $ksProps (Join-Path $secretDir 'keystore.properties') -Force
-        $store = ((Get-Content $ksProps | Where-Object { $_ -like 'storeFile=*' }) -replace '^storeFile=', '').Trim()
-        if (-not $store -or -not (Test-Path $store)) {
-            Write-Bad "APK signing key not found at '$store'"
-        } elseif ($store -like "$($env:SystemDrive)*") {
-            Write-Bad "APK signing key is on the system drive ($store) -- move it to another drive and update storeFile"
-        } else {
-            Write-Ok "APK signing properties copied; key at $store"
-        }
-    } else {
-        Write-Info "no android\keystore.properties -- no APK signing key to preserve"
-    }
 }
 
 # --- 3. The local-only files -------------------------------------------
@@ -298,9 +276,6 @@ Everything below assumes C:\ is gone and D:\ survived.
    (or set DASHBOARD_PASSWORD and ANDROID_INGEST_TOKEN by hand -- but then the
     phone needs the new token typed into Screen Time Reporter, or it will 401
     on every sync and only say so in its own status line)
-
-   APK SIGNING KEY -- only needed to build a new release of the phone app:
-   copy "$secretDir\keystore.properties" android\keystore.properties
 
 $inboxStep
 
