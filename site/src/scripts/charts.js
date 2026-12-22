@@ -1,6 +1,6 @@
 /*
   The live chart gallery (components/Charts.astro). Every chart is generated
-  from a fixed seed: identical on every load, and nobody's usage. The shapes
+  from a fixed seed and ends today: nobody's usage. The shapes
   and rules follow the dashboard's own src/components/Charts.tsx,
   ActivityHeatmap.tsx and KindBar.tsx: one continuous trend line with an
   unrecorded day at zero and the days well above trend marked, even heat-map
@@ -26,11 +26,15 @@ function mulberry32(seed) {
   };
 }
 
-const END = new Date(Date.UTC(2026, 9, 13)); // the newest day with data
+/** The newest day with data: the visitor's own today, so the demo never looks abandoned. */
+const NOW = new Date();
+const END = new Date(Date.UTC(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()));
 const DAY_MS = 86400000;
 const MIN = 60000;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WEEKDAYS_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const fmtDay = (d) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
 const fmtDayLong = (d) => `${WEEKDAYS[d.getUTCDay()]}, ${fmtDay(d)}`;
@@ -60,7 +64,7 @@ const hourLabel = (h) => (h === 0 ? '12AM' : h < 12 ? `${h}AM` : h === 12 ? '12P
 */
 const DEVICES = {
   windows: {
-    days: 100, seed: 20260923, missing: [61, 62, 63],
+    days: 300, seed: 20260923, missing: [261, 262, 263],
     total: [6.5, 10.5], // hours of active time on a working day
     apps: [
       { name: 'VS Code', color: '#0065a9', logo: 'vs-code.svg', w: 3.2, visit: 24, peak: [10, 16] },
@@ -73,14 +77,14 @@ const DEVICES = {
       { name: 'Firefox', color: '#ff7139', w: 0.32, visit: 17 },
       { name: 'Notepad', color: '#43afcf', logo: 'notepad.svg', w: 0.28, visit: 19 },
       { name: 'VLC', color: '#f48200', logo: 'vlc.webp', w: 0.26, visit: 15 },
-      { name: 'Calculator', color: null, w: 0.004, visit: 1.5, sparse: 0.15 },
-      { name: 'Snipping Tool', color: null, logo: 'snipping-tool.webp', w: 0.003, visit: 1, sparse: 0.1 },
+      { name: 'Calculator', color: null, w: 0.004, visit: 1.5, sparse: 0.05 },
+      { name: 'Snipping Tool', color: null, logo: 'snipping-tool.webp', w: 0.003, visit: 1, sparse: 0.035 },
     ],
     hours: [0, 0, 0, 0, 0, 0, 0, 0, 0.1, 3.3, 5.4, 7.6, 4.1, 3.9, 7.1, 7.6, 3.3, 5.2, 1.3, 0.1, 1.2, 4.9, 3.1, 0.2],
     detail: 'VS Code',
   },
   android: {
-    days: 60, seed: 20260930, missing: [],
+    days: 170, seed: 20260930, missing: [],
     total: [3.6, 7.8], // hours of screen-on time
     apps: [
       { name: 'YouTube', color: '#ff0033', logo: 'youtube.webp', w: 2.1, visit: 9 },
@@ -115,7 +119,8 @@ function build(device) {
       continue;
     }
     const weekend = date.getUTCDay() === 5 || date.getUTCDay() === 6;
-    const hours = cfg.total[0] + rnd() * (cfg.total[1] - cfg.total[0]) - (device === 'windows' && weekend ? 2.5 : 0);
+    const hours = cfg.total[0] + rnd() * (cfg.total[1] - cfg.total[0]) - (weekend ? (device === 'windows' ? 2.5 : -1.2) : 0)
+      + Math.sin((n - i) / 45) * 0.9; // a slow drift, so the months differ
     const screen = Math.max(1, hours) * 60 * MIN;
     const appShare = device === 'android' ? cfg.attributed * (0.92 + rnd() * 0.16) : 1;
     let sum = 0;
@@ -172,6 +177,9 @@ const HEAT = {
 
 /* ------------------------------------------------------------------ helpers */
 
+/** A chart is drawn at its card's real width, so one unit is one pixel and its text is the size the style says. */
+const widthOf = (id, least = 640) => Math.max(least, document.getElementById(id).clientWidth);
+
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /*
@@ -200,7 +208,7 @@ function grid(axis, x0, x1, y0, y1) {
   for (let i = 0; i <= axis.ticks; i++) {
     const y = y1 - ((y1 - y0) * i) / axis.ticks;
     s += `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="var(--grid)" />`;
-    s += `<text x="${x0 - 8}" y="${y + 4}" text-anchor="end">${esc(axis.label(i))}</text>`;
+    s += `<text x="${x0 - 8}" y="${y + 5}" text-anchor="end">${esc(axis.label(i))}</text>`;
   }
   return s;
 }
@@ -304,7 +312,8 @@ function countUp(nodes) {
     const t0 = performance.now();
     const step = (t) => {
       const p = Math.min(1, (t - t0) / 900);
-      el.textContent = count(to * (1 - (1 - p) ** 3));
+      const now = Math.round(to * (1 - (1 - p) ** 3));
+      el.textContent = final.includes(',') ? count(now) : now;
       if (p < 1) requestAnimationFrame(step); else el.textContent = final;
     };
     requestAnimationFrame(step);
@@ -312,7 +321,7 @@ function countUp(nodes) {
 }
 
 function drawTrend(d) {
-  const W = 1000, H = 270, L = 48, R = 8, T = 10, B = 26;
+  const W = widthOf('v-trend'), H = 340, L = 60, R = 22, T = 10, B = 32;
   const days = d.days;
   const peak = d.recorded.reduce((a, b) => (b.total > a.total ? b : a));
   const axis = timeAxis(peak.total);
@@ -331,7 +340,7 @@ function drawTrend(d) {
   const area = `${line}L${x(days.length - 1)},${y(0)}L${x(0)},${y(0)}Z`;
   const w = (W - L - R) / (days.length - 1);
   const hits = days.map((dd, i) => {
-    const tip = `<b>${fmtDayLong(dd.date)}</b>${dd.total === null ? 'Not recorded' : `<span style="color:var(--accent-bright);font-weight:650;font-size:15px">${dur(dd.total)}</span>`}`;
+    const tip = `<b>${fmtDayLong(dd.date)}</b>${dd.total === null ? 'Not recorded' : `<span style="color:var(--accent-bright);font-weight:650;font-size:var(--fs-small)">${dur(dd.total)}</span>`}`;
     return `<rect x="${x(i) - w / 2}" y="${T}" width="${w}" height="${H - B - T}" fill="transparent" data-tip="${esc(tip)}"/>`;
   }).join('');
   document.getElementById('v-trend').innerHTML =
@@ -343,7 +352,7 @@ function drawTrend(d) {
       ${grid(axis, L, W - R, T, H - B)}
       <path d="${area}" fill="url(#g-trend)" class="fade"/>
       <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" class="fade"/>
-      ${spikes}${xDates(days, x, H - 6, 10)}${hits}
+      ${spikes}${xDates(days, x, H - 6, Math.max(1, Math.round(days.length / 10)))}${hits}
     </svg>`;
 }
 
@@ -392,7 +401,7 @@ function drawHeat(d, expanded) {
     for (let s0 = satOf(first); s0 <= END.getTime(); s0 += 26 * 7 * DAY_MS) {
       const a = new Date(Math.max(s0, first));
       const b = new Date(Math.min(s0 + (26 * 7 - 1) * DAY_MS, END.getTime()));
-      html += block(s0, first, `${fmtDay(a)} to ${fmtDay(b)}, 2026`);
+      html += block(s0, first, `${fmtDay(a)}${a.getUTCFullYear() === b.getUTCFullYear() ? '' : `, ${a.getUTCFullYear()}`} to ${fmtDay(b)}, ${b.getUTCFullYear()}`);
     }
   }
   html += `<div class="hm-foot"><span>${dur(d.total)} across ${d.recorded.length} active days</span>
@@ -422,7 +431,7 @@ function ranked(d, m, n = d.days.length) {
 
 function drawStack(d) {
   const m = measure.stack;
-  const W = 1000, H = 280, L = 48, R = 8, T = 10, B = 26;
+  const W = widthOf('v-stack'), H = 340, L = 60, R = 22, T = 10, B = 32;
   const n = rangeDays('r-stack', d);
   const { top, rest, left, lead } = ranked(d, m, n);
   const field = m === 'time' ? 'time' : 'opens';
@@ -473,8 +482,8 @@ function logoImg(file, size) {
 }
 
 /** Vertical bars with the peak lifted to the bright accent, as HourlyChart and DailyTrendChart draw. */
-function bars(vals, labels, { axis, fmtV, tipLabel, W = 1000, H = 260, L = 48, every = 1, aria }) {
-  const R = 6, T = 8, B = 24;
+function bars(vals, labels, { axis, fmtV, tipLabel, W, H = 320, L = 60, every = 1, aria }) {
+  const R = 6, T = 10, B = 32;
   const slot = (W - L - R) / vals.length;
   const bw = Math.max(2, slot * 0.72);
   const y = (v) => H - B - ((H - B - T) * v) / axis.max;
@@ -503,9 +512,55 @@ function drawHour(d) {
     callout('Busiest hour', hourLabel(peakH), fmtV(vals[peakH])) +
     bars(vals, vals.map((_, h) => hourLabel(h)), {
       axis: m === 'time' ? timeAxis(vals[peakH]) : countAxis(vals[peakH]),
-      fmtV, every: 3, tipLabel: (h) => `${hourLabel(h)} to ${hourLabel((h + 1) % 24)}`,
+      W: widthOf('v-hour'), fmtV, every: 3, tipLabel: (h) => `${hourLabel(h)} to ${hourLabel((h + 1) % 24)}`,
       aria: `${m === 'time' ? 'Time' : 'Opens'} by hour of day, busiest ${hourLabel(peakH)}`,
     });
+}
+
+/**
+ * Averages, never totals: each column is divided by the days RECORDED in it,
+ * as the dashboard's weekdayAverages() and monthAverages() do.
+ */
+function averageColumns(id, columns, label) {
+  const W = widthOf(id, 300), H = 300, L = 52, R = 6, T = 10, B = 32;
+  const best = columns.reduce((a, b) => ((b.average ?? 0) > (a.average ?? 0) ? b : a));
+  const axis = timeAxis(best.average ?? 0);
+  const slot = (W - L - R) / columns.length, bw = Math.min(56, slot * 0.72);
+  const y = (v) => H - B - ((H - B - T) * v) / axis.max;
+  document.getElementById(id).innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}, highest ${best.title} at ${dur(best.average ?? 0)} a day">
+    ${grid(axis, L, W - R, T, H - B)}${columns.map((c, i) => {
+      const x = L + slot * i;
+      const tip = c.average === null ? `<b>${c.title}</b>Not recorded`
+        : `<b>${c.title}</b><span style="color:var(--accent-bright);font-weight:650;font-size:var(--fs-small)">${dur(c.average)}</span> average<div>Total ${dur(c.total)}</div><div>From ${c.from}</div>`;
+      return (c.average ? `<rect class="draw" style="animation-delay:${i * 30}ms" x="${x + (slot - bw) / 2}" y="${y(c.average)}" width="${bw}" height="${y(0) - y(c.average)}" rx="3" fill="${c === best ? 'var(--accent-bright)' : 'var(--accent)'}"/>` : '')
+        // Too narrow for every label: every other one, the last always named.
+        + (slot >= 38 || (columns.length - 1 - i) % 2 === 0 ? `<text x="${x + slot / 2}" y="${H - 6}" text-anchor="middle">${c.label}</text>` : '')
+        + `<rect x="${x}" y="${T}" width="${slot}" height="${H - B - T}" fill="transparent" data-tip="${esc(tip)}"/>`;
+    }).join('')}</svg>`;
+}
+
+function averageOf(days) {
+  const total = days.reduce((s, x) => s + x.total, 0);
+  return { total, average: days.length ? total / days.length : null };
+}
+
+function drawWeek(d) {
+  const days = d.days.slice(-rangeDays('r-week', d)).filter((x) => x.total !== null);
+  averageColumns('v-week', [6, 0, 1, 2, 3, 4, 5].map((w) => {
+    const own = days.filter((x) => x.date.getUTCDay() === w);
+    return { label: WEEKDAYS[w], title: WEEKDAYS_LONG[w], from: `${own.length} ${WEEKDAYS_LONG[w]}${own.length === 1 ? '' : 's'}`, ...averageOf(own) };
+  }), 'Average time by day of week');
+}
+
+function drawMonth(d) {
+  averageColumns('v-month', Array.from({ length: 12 }, (_, i) => {
+    const first = new Date(Date.UTC(END.getUTCFullYear(), END.getUTCMonth() - 11 + i, 1));
+    const own = d.recorded.filter((x) => iso(x.date).slice(0, 7) === iso(first).slice(0, 7));
+    return {
+      label: MONTHS[first.getUTCMonth()], title: `${MONTHS_LONG[first.getUTCMonth()]} ${first.getUTCFullYear()}`,
+      from: `${own.length} day${own.length === 1 ? '' : 's'}`, ...averageOf(own),
+    };
+  }), 'Average time by month');
 }
 
 function drawWhere(d) {
@@ -559,23 +614,23 @@ function drawWhere(d) {
 
 function drawTop(d) {
   const m = measure.top;
-  const W = 1000, L = 180, R = 14, rowH = 34, T = 4;
+  const W = widthOf('v-top'), L = 170, R = 26, rowH = 42, T = 4;
   const apps = ranked(d, m).top;
   const val = (a) => (m === 'time' ? a.total : a.opensTotal);
-  const H = T + apps.length * rowH + 24;
+  const H = T + apps.length * rowH + 32;
   const axis = m === 'time' ? timeAxis(val(apps[0])) : countAxis(val(apps[0]));
   const x = (v) => L + ((W - L - R) * v) / axis.max;
   let s = '';
   for (let i = 0; i <= axis.ticks; i++) {
     const gx = L + ((W - L - R) * i) / axis.ticks;
-    s += `<line x1="${gx}" x2="${gx}" y1="${T}" y2="${H - 22}" stroke="var(--grid)"/>`;
+    s += `<line x1="${gx}" x2="${gx}" y1="${T}" y2="${H - 28}" stroke="var(--grid)"/>`;
     s += `<text x="${gx}" y="${H - 6}" text-anchor="middle">${esc(axis.label(i))}</text>`;
   }
   const sum = d.apps.reduce((t, a) => t + val(a), 0);
   apps.forEach((a, i) => {
-    const by = T + i * rowH + 5, bh = rowH - 10;
+    const by = T + i * rowH + 8, bh = rowH - 16;
     const tip = `<b>${esc(a.name)}</b>${dur(a.total)}, ${pct(a.total / d.appsTotal)}<br>${count(a.opensTotal)} opens`;
-    s += `<text x="${L - 8}" y="${by + bh / 2 + 4}" text-anchor="end">${esc(a.name)}</text>`;
+    s += `<text x="${L - 8}" y="${by + bh / 2 + 5}" text-anchor="end">${esc(a.name)}</text>`;
     s += `<rect class="draw-x" style="animation-delay:${i * 40}ms" x="${L}" y="${by}" width="${Math.max(2, x(val(a)) - L)}" height="${bh}" rx="3" fill="${ink(a.color)}" data-tip="${esc(tip)}"/>`;
   });
   document.getElementById('v-top-title').textContent = m === 'time' ? 'Top apps' : 'Most opened';
@@ -603,7 +658,7 @@ function drawApp(d) {
     callout(m === 'time' ? 'Heaviest day' : 'Most opens', fmtDay(days[peakI].date), fmtV(vals[peakI])) +
     bars(vals, days.map((x) => fmtDay(x.date)), {
       axis: m === 'time' ? timeAxis(vals[peakI]) : countAxis(vals[peakI]),
-      fmtV, every: Math.max(1, Math.round(span / 10)), tipLabel: (i) => fmtDayLong(days[i].date),
+      W: widthOf('v-app'), fmtV, every: Math.max(1, Math.round(span / 10)), tipLabel: (i) => fmtDayLong(days[i].date),
       aria: `${app.name}, ${m === 'time' ? 'time' : 'opens'} per day over ${span} days`,
     });
 }
@@ -650,7 +705,7 @@ let device = 'windows';
 function drawAll() {
   const d = DATA[device];
   ['stack', 'hour', 'top', 'app'].forEach(wireMeasure);
-  drawStats(d); drawTrend(d); drawHeat(d, false); drawStack(d); drawHour(d);
+  drawStats(d); drawTrend(d); drawHeat(d, false); drawStack(d); drawHour(d); drawWeek(d); drawMonth(d);
   drawWhere(d); drawTop(d); drawApp(d); drawTable(d);
 }
 
@@ -675,6 +730,9 @@ function wireTooltip() {
 }
 
 const section = document.getElementById('charts');
+const bar = document.getElementById('device-bar');
+const stick = () => bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(bar).top) + 0.5);
+document.addEventListener('scroll', stick, { passive: true });
 const pickDevice = (b) => {
   device = b.dataset.device;
   document.querySelectorAll('#device-seg [role="radio"]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
@@ -682,13 +740,30 @@ const pickDevice = (b) => {
   section.dataset.device = device;
   document.getElementById('gallery').dataset.device = device;
 };
-document.querySelectorAll('#device-seg [role="radio"]').forEach((b) => b.addEventListener('click', () => { pickDevice(b); drawAll(); }));
+document.querySelectorAll('#device-seg [role="radio"]').forEach((b) => b.addEventListener('click', () => {
+  // The switch works from anywhere in the gallery, and the charts above can
+  // change height, so the card being read is held where it was.
+  const under = bar.getBoundingClientRect().bottom;
+  const reading = [...document.querySelectorAll('#gallery .viz')].find((v) => v.getBoundingClientRect().bottom > under + 80);
+  const before = reading?.getBoundingClientRect().top;
+  pickDevice(b);
+  drawAll();
+  if (reading) window.scrollBy({ top: reading.getBoundingClientRect().top - before, behavior: 'instant' });
+}));
 // ?device=android opens the gallery on the phone, so either view can be linked.
 if (new URLSearchParams(location.search).get('device') === 'android') pickDevice(document.querySelector('#device-seg [data-device="android"]'));
 document.getElementById('r-stack').addEventListener('change', () => drawStack(DATA[device]));
+document.getElementById('r-week').addEventListener('change', () => drawWeek(DATA[device]));
 document.getElementById('r-app').addEventListener('change', () => drawApp(DATA[device]));
 // The heat-map ramp is per theme; ThemeToggle.astro says when it changes.
 document.addEventListener('themechange', () => drawAll());
 window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => drawAll());
+// Charts are drawn at their real width, so a new width needs new drawings.
+let drawnAt = window.innerWidth, resized;
+window.addEventListener('resize', () => {
+  clearTimeout(resized);
+  resized = setTimeout(() => { if (window.innerWidth !== drawnAt) { drawnAt = window.innerWidth; drawAll(); } }, 200);
+});
 wireTooltip();
 drawAll();
+stick();

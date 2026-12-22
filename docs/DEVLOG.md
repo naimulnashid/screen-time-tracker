@@ -7,6 +7,27 @@ doc privately.
 
 ## After 1.0.0
 
+### The project site follows its sibling's rework (2026-12-22)
+
+The owner reworked the AI Usage site and asked for what applied here.
+
+- **Onyx's width and type scale**: 1480px instead of 1180, and text only in
+  the `--fs-*` sizes, 13px the smallest (some labels were 10 to 12px). SVG
+  charts are now drawn at their card's real width, because a fixed viewBox
+  scaled the text with the window. `onyx.css` was refreshed for the tokens;
+  its light theme is the grey page now, so the site's overrides went.
+- **Half the space between sections**, and dividers in `--page-line`: Onyx's
+  borders are made for cards and hardly show on the light page.
+- **Section links on the left of the header**, and no small line above a
+  heading, both Onyx rules.
+- **By day of week and By month** joined the gallery, whose heading says
+  "every chart". The demo grew to 300 laptop days and 170 phone days so that
+  months have something to compare.
+- **The demo ends on the visitor's today**, not on 2026-10-13. The seed is
+  still fixed, so only the dates move.
+- **The Laptop / Phone switch stays under the header** through the gallery,
+  and the card being read is held in place when it is used.
+
 ### Shape of the day moves up; the switch redraws only its chart (2026-12-16)
 
 The owner's order: Shape of the day straight after the Activity heat map on

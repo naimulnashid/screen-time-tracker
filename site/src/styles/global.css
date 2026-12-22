@@ -30,13 +30,15 @@
   --phone-dim: rgba(61, 220, 132, 0.14);
   --phone-glow: rgba(61, 220, 132, 0.26);
 
-  --content: 1180px;
   --gutter: var(--space-4);
+
+  /* A line straight on the page. Onyx's border shades are made for cards: on
+     the light canvas they are about 1.0:1 and 1.2:1, which reads as no line. */
+  --page-line: color-mix(in srgb, var(--border-input) 50%, var(--canvas));
 }
 
 /* Light: the system setting unless the visitor chose dark, or their choice.
-   The two blocks carry the same values; keep them in step. They also override
-   some of Onyx's light tokens, which onyx.css itself must not change. */
+   The two blocks carry the same values; keep them in step. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
     --laptop: #6644e8;
@@ -50,15 +52,6 @@
     --phone-on: #ffffff;
     --phone-dim: rgba(13, 115, 64, 0.1);
     --phone-glow: rgba(13, 115, 64, 0.24);
-    /* A grey light page behind white cards, as on the AI Usage site (the
-       owner's choice, 2026-10-28): Onyx's own #f4f5f7 read as nearly white.
-       Borders and faint text step darker with it; faint text holds 5.2:1. */
-    --canvas: #e6e6ea;
-    --border: #d3d3da;
-    --border-strong: #c9c9d1;
-    --text-faint: #5e5e65;
-    --topbar-bg: rgba(230, 230, 234, 0.86);
-    --shadow-card: 0 1px 2px rgba(20, 20, 30, 0.05), 0 2px 8px rgba(20, 20, 30, 0.06);
   }
 }
 
@@ -74,15 +67,6 @@
   --phone-on: #ffffff;
   --phone-dim: rgba(13, 115, 64, 0.1);
   --phone-glow: rgba(13, 115, 64, 0.24);
-  /* A grey light page behind white cards, as on the AI Usage site (the
-     owner's choice, 2026-10-28): Onyx's own #f4f5f7 read as nearly white.
-     Borders and faint text step darker with it; faint text holds 5.2:1. */
-  --canvas: #e6e6ea;
-  --border: #d3d3da;
-  --border-strong: #c9c9d1;
-  --text-faint: #5e5e65;
-  --topbar-bg: rgba(230, 230, 234, 0.86);
-  --shadow-card: 0 1px 2px rgba(20, 20, 30, 0.05), 0 2px 8px rgba(20, 20, 30, 0.06);
 }
 
 /* The accent family follows data-device. :root[...] matches the specificity
@@ -134,7 +118,7 @@ body {
   background: var(--canvas);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -189,7 +173,7 @@ a:hover {
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-size: var(--fs-mono);
   padding: 0.05em 0.35em;
   border-radius: var(--radius-xs);
   background: var(--surface-inset);
@@ -228,39 +212,18 @@ code {
 
 .container {
   width: 100%;
-  max-width: calc(var(--content) + 2 * var(--gutter));
+  max-width: var(--content-max);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
 .section {
-  padding-block: clamp(64px, 9vw, 112px);
-}
-
-.section + .section {
-  border-top: 1px solid var(--border);
+  padding-block: clamp(36px, 3.4vw, 56px);
+  border-top: 1px solid var(--page-line);
 }
 
 .section-head {
-  margin-bottom: clamp(32px, 4.5vw, 52px);
-}
-
-/* Onyx's label style: the only UPPERCASE on the page. */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: var(--accent-bright);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.eyebrow svg {
-  width: 16px;
-  height: 16px;
+  margin-bottom: clamp(22px, 2.2vw, 34px);
 }
 
 .section-head h2 {
@@ -274,7 +237,7 @@ code {
 .lead {
   margin-top: 14px;
   color: var(--text-dim);
-  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  font-size: var(--fs-h2);
 }
 
 /* ---- buttons ------------------------------------------------------------ */
@@ -295,7 +258,7 @@ code {
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.2;
   text-decoration: none;
   transition:
@@ -393,7 +356,7 @@ code {
 }
 
 .card h3 {
-  font-size: 1.15rem;
+  font-size: var(--fs-h2);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
