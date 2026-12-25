@@ -7,6 +7,14 @@ doc privately.
 
 ## After 1.0.0
 
+### The project site moves to the native app (2026-12-25)
+
+The owner had it converted into the site of
+[screen-time-native](https://github.com/naimulnashid/screen-time-native), which
+replaced this dashboard. It lives in that repository, at
+https://screen-time-native-site.vercel.app/. `site/` here keeps only the rule
+that forwards the old address, and the README points at the app.
+
 ### The phone app and the inbox function move out (2026-12-22)
 
 `android/`, `supabase/`, the emulator screenshot script, their tests and their

@@ -3,7 +3,6 @@
 [![CI](https://github.com/naimulnashid/screen-time-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/naimulnashid/screen-time-tracker/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/naimulnashid/screen-time-tracker)](https://github.com/naimulnashid/screen-time-tracker/releases/latest)
 [![MIT license](https://img.shields.io/github/license/naimulnashid/screen-time-tracker)](LICENSE)
-[![Website](https://img.shields.io/badge/website-live-7C5CFF)](https://screen-time-tracker-site.vercel.app/)
 
 A local dashboard of how long each app was actually in the foreground, on a
 Windows PC and on your Android phones, kept on your own machine and built to
@@ -12,8 +11,12 @@ survive a Windows reset.
 Windows keeps no usable history of which app had focus, and Android keeps about
 ten days of it. This project records both into a SQLite database on a drive a
 reset does not touch, and shows them in a Next.js dashboard that runs on your
-own PC. **[See it on the project site](https://screen-time-tracker-site.vercel.app/)**:
-how it works, every chart it draws (live, on invented data) and every feature.
+own PC.
+
+> **Replaced by a native app.** [Screen Time](https://github.com/naimulnashid/screen-time-native)
+> does all of this as a Windows app, with nothing to host: start there instead
+> ([see it](https://screen-time-native-site.vercel.app/)). This dashboard still
+> works, and stays here as it is.
 
 - **Local only.** The history stays on your PC: no account, no telemetry. The
   one optional outbound connection is the phones' end-to-end encrypted cloud
