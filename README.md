@@ -13,10 +13,11 @@ ten days of it. This project records both into a SQLite database on a drive a
 reset does not touch, and shows them in a Next.js dashboard that runs on your
 own PC.
 
-> **Replaced by a native app.** [Screen Time](https://github.com/naimulnashid/screen-time-native)
-> does all of this as a Windows app, with nothing to host: start there instead
-> ([see it](https://screen-time-native-site.vercel.app/)). This dashboard still
-> works, and stays here as it is.
+> **Retired: use the native app.** [Screen Time](https://github.com/naimulnashid/screen-time-native)
+> replaced this dashboard in December 2026. It does all of this as a Windows
+> app, with nothing to host ([see it](https://screen-time-native-site.vercel.app/)).
+> This project gets no more updates or fixes. The code and this README stay up
+> for reference.
 
 - **Local only.** The history stays on your PC: no account, no telemetry. The
   one optional outbound connection is the phones' end-to-end encrypted cloud
@@ -543,12 +544,8 @@ shaped the design; nothing there is needed to run the tracker.
 
 ## Contributing, license and support
 
-Issues are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md). For a pull
-request, please open an issue first, since the design is deliberately narrow,
-and never include your own usage data or device names.
+This project is retired, so issues and pull requests here are not worked on.
+For the native app, use [its repository](https://github.com/naimulnashid/screen-time-native).
 
 Released under the [MIT](LICENSE) license, © 2026 Naimul Nashid. App names and
 logos belong to their owners; none are distributed here.
-
-Questions and bug reports go to the
-[issue tracker](https://github.com/naimulnashid/screen-time-tracker/issues).

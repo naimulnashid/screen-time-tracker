@@ -1,5 +1,9 @@
 # Progress
 
+> **Retired 2026-12-26**, replaced by
+> [Screen Time, the native app](https://github.com/naimulnashid/screen-time-native).
+> This is the log as it stood.
+
 Working notes. The maintainer keeps the orientation doc privately; this is the
 running log.
 

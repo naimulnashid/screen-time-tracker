@@ -8,6 +8,11 @@ each change -- what was measured, and what it overturned -- is in
 
 ## [Unreleased]
 
+### Deprecated
+- **This dashboard is retired**, replaced by the native app,
+  [Screen Time](https://github.com/naimulnashid/screen-time-native). It gets no more updates
+  or fixes; the README, CONTRIBUTING and SECURITY say so.
+
 ### Added
 - **A Time / Opens switch on an app's Daily trend and Shape of the day.** Each
   card draws time by default and the same chart in opens at the switch, with

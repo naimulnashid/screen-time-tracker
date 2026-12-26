@@ -7,6 +7,12 @@ doc privately.
 
 ## After 1.0.0
 
+### Retired (2026-12-26)
+
+[screen-time-native](https://github.com/naimulnashid/screen-time-native) holds
+and collects everything this dashboard did, so this project gets no more
+updates or fixes. The code stays for reference.
+
 ### The project site moves to the native app (2026-12-25)
 
 The owner had it converted into the site of
